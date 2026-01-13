@@ -1,0 +1,3163 @@
+There are three routing values for account-v1; americas, asia, and europe. You can query for any account in any region. We recommend using the nearest cluster.
+account-v1Collapse OperationsExpand Operations
+GET /riot/account/v1/accounts/by-puuid/{puuid}Get account by puuid
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+AccountDto
+Name	Data Type	Description
+puuid	string	Encrypted PUUID. Exact length of 78 characters.
+gameName	string	This field may be excluded from the response if the account doesn't have a gameName.
+tagLine	string	This field may be excluded from the response if the account doesn't have a tagLine.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+puuid
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /riot/account/v1/accounts/by-puuid/{puuid}Get account by puuid - ESPORTS
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+puuid
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /riot/account/v1/accounts/by-riot-id/{gameName}/{tagLine}Get account by riot id
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+AccountDto
+Name	Data Type	Description
+puuid	string	Encrypted PUUID. Exact length of 78 characters.
+gameName	string	This field may be excluded from the response if the account doesn't have a gameName.
+tagLine	string	This field may be excluded from the response if the account doesn't have a tagLine.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+tagLine
+required
+KR1
+string	When querying for a player by their riot id, the gameName and tagLine query params are required.
+gameName
+required
+Hide on bush
+string	When querying for a player by their riot id, the gameName and tagLine query params are required.
+Select Region to Execute Against
+
+ASIA
+Select App to Execute Against
+
+ssafy-draft-go
+Include API key (?)
+Query Param Header Param Not required
+ 
+Request URL
+https://asia.api.riotgames.com/riot/account/v1/accounts/by-riot-id/Hide%20on%20bush/KR1?api_key=RGAPI-4e5e1173-0b0d-4143-b4fd-a7df78061011
+Request Headers
+{
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Accept-Language": "ko,en-US;q=0.9,en;q=0.8",
+    "Accept-Charset": "application/x-www-form-urlencoded; charset=UTF-8",
+    "Origin": "https://developer.riotgames.com"
+}
+Response Code
+200
+Response Headers
+{
+    "Date": "Mon, 12 Jan 2026 13:16:06 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Headers": "User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+    "Access-Control-Allow-Methods": "GET, PUT, DELETE, POST, OPTIONS",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+    "set-cookie": "__cf_bm=Bc.zhEcUaQDtIkv.r2jSu1zL9wP6a5JUXkpn8cS6sJE-1768223766.5439095-1.0.1.1-JRzXWpTIj_MTiGgFVutOSgeq9sTZtwMCEL5AjN1hHOn5jKhSxy9Qqfg8MCY86mNSzr5H0C2IpI5rEfdA5.r95HFSXvS9IgrPzQ3GFml4Cpqi33r5W.i5N9GlmNwV0OrA; HttpOnly; Secure; Path=/; Domain=api.riotgames.com; Expires=Mon, 12 Jan 2026 13:46:06 GMT",
+    "Content-Encoding": "gzip",
+    "Vary": "Accept-Encoding",
+    "X-App-Rate-Limit": "100:120,20:1",
+    "X-App-Rate-Limit-Count": "1:120,1:1",
+    "X-Method-Rate-Limit": "1000:60",
+    "X-Method-Rate-Limit-Count": "1:60",
+    "cf-cache-status": "DYNAMIC",
+    "Server": "cloudflare",
+    "CF-RAY": "9bcced2cec5cd82e-PDX"
+}
+Response Body
+{
+    "puuid": "ptxnOLLPyymVI2DuETc5NHaGgwUIzfJBiZiwk3-6gVTExAnIbMMrov2kZommKYRqQuWiMYnpy1TBoQ",
+    "gameName": "Hide on bush",
+    "tagLine": "KR1"
+}
+GET /riot/account/v1/accounts/by-riot-id/{gameName}/{tagLine}Get account by riot id - ESPORTS
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+gameName
+required
+string	When querying for a player by their riot id, the gameName and tagLine query params are required.
+tagLine
+required
+string	When querying for a player by their riot id, the gameName and tagLine query params are required.
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /riot/account/v1/active-shards/by-game/{game}/by-puuid/{puuid}Get active shard for a player
+Jump to Inputs
+Response Classes
+Return value: ActiveShardDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+game
+required
+
+string	
+puuid
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /riot/account/v1/region/by-game/{game}/by-puuid/{puuid}Get active region (lol and tft)
+Jump to Inputs
+Response Classes
+Return value: AccountRegionDTO
+AccountRegionDTO - Account region
+Name	Data Type	Description
+puuid	string	Player Universal Unique Identifier. Exact length of 78 characters. (Encrypted)
+game	string	Game to lookup active region
+region	string	Player active region
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+puuid
+required
+string	
+game
+required
+
+string	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /riot/account/v1/accounts/meGet account by access token
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+AccountDto
+Name	Data Type	Description
+puuid	string	Encrypted PUUID. Exact length of 78 characters.
+gameName	string	This field may be excluded from the response if the account doesn't have a gameName.
+tagLine	string	This field may be excluded from the response if the account doesn't have a tagLine.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+GET /riot/account/v1/accounts/meGet account by access token - ESPORTS
+Jump to Inputs
+Response Classes
+Return value: AccountDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+
+
+
+---
+
+champion-mastery-v4Collapse OperationsExpand Operations
+GET /lol/champion-mastery/v4/champion-masteries/by-puuid/{encryptedPUUID}Get all champion mastery entries sorted by number of champion points descending.
+Jump to Inputs
+Response Classes
+Return value: List[ChampionMasteryDto]
+ChampionMasteryDto - This object contains single Champion Mastery information for player and champion combination.
+Name	Data Type	Description
+puuid	string	Player Universal Unique Identifier. Exact length of 78 characters. (Encrypted)
+championPointsUntilNextLevel	long	Number of points needed to achieve next level. Zero if player reached maximum champion level for this champion.
+chestGranted	boolean	Is chest granted for this champion or not in current season.
+championId	long	Champion ID for this entry.
+lastPlayTime	long	Last time this champion was played by this player - in Unix milliseconds time format.
+championLevel	int	Champion level for specified player and champion combination.
+championPoints	int	Total number of champion points for this player and champion combination - they are used to determine championLevel.
+championPointsSinceLastLevel	long	Number of points earned since current level has been achieved.
+markRequiredForNextLevel	int	
+championSeasonMilestone	int	
+nextSeasonMilestone	NextSeasonMilestonesDto	
+tokensEarned	int	The token earned for this champion at the current championLevel. When the championLevel is advanced the tokensEarned resets to 0.
+milestoneGrades	List[string]	
+NextSeasonMilestonesDto - This object contains required next season milestone information.
+Name	Data Type	Description
+requireGradeCounts	object	
+rewardMarks	int	Reward marks.
+bonus	boolean	Bonus.
+rewardConfig	RewardConfigDto	Reward configuration.
+RewardConfigDto - This object contains required reward config information.
+Name	Data Type	Description
+rewardValue	string	Reward value
+rewardType	string	Reward type
+maximumReward	int	Maximun reward
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/champion-mastery/v4/champion-masteries/by-puuid/{encryptedPUUID}/by-champion/{championId}Get a champion mastery by puuid and champion ID.
+Jump to Inputs
+Response Classes
+Return value: ChampionMasteryDto
+ChampionMasteryDto - This object contains single Champion Mastery information for player and champion combination.
+Name	Data Type	Description
+puuid	string	Player Universal Unique Identifier. Exact length of 78 characters. (Encrypted)
+championPointsUntilNextLevel	long	Number of points needed to achieve next level. Zero if player reached maximum champion level for this champion.
+chestGranted	boolean	Is chest granted for this champion or not in current season.
+championId	long	Champion ID for this entry.
+lastPlayTime	long	Last time this champion was played by this player - in Unix milliseconds time format.
+championLevel	int	Champion level for specified player and champion combination.
+championPoints	int	Total number of champion points for this player and champion combination - they are used to determine championLevel.
+championPointsSinceLastLevel	long	Number of points earned since current level has been achieved.
+markRequiredForNextLevel	int	
+championSeasonMilestone	int	
+nextSeasonMilestone	NextSeasonMilestonesDto	
+tokensEarned	int	The token earned for this champion at the current championLevel. When the championLevel is advanced the tokensEarned resets to 0.
+milestoneGrades	List[string]	
+NextSeasonMilestonesDto - This object contains required next season milestone information.
+Name	Data Type	Description
+requireGradeCounts	object	
+rewardMarks	int	Reward marks.
+bonus	boolean	Bonus.
+rewardConfig	RewardConfigDto	Reward configuration.
+RewardConfigDto - This object contains required reward config information.
+Name	Data Type	Description
+rewardValue	string	Reward value
+rewardType	string	Reward type
+maximumReward	int	Maximun reward
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+string	
+championId
+required
+integer	Champion ID to retrieve Champion Mastery.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/champion-mastery/v4/champion-masteries/by-puuid/{encryptedPUUID}/topGet specified number of top champion mastery entries sorted by number of champion points descending.
+Jump to Inputs
+Response Classes
+Return value: List[ChampionMasteryDto]
+ChampionMasteryDto - This object contains single Champion Mastery information for player and champion combination.
+Name	Data Type	Description
+puuid	string	Player Universal Unique Identifier. Exact length of 78 characters. (Encrypted)
+championPointsUntilNextLevel	long	Number of points needed to achieve next level. Zero if player reached maximum champion level for this champion.
+chestGranted	boolean	Is chest granted for this champion or not in current season.
+championId	long	Champion ID for this entry.
+lastPlayTime	long	Last time this champion was played by this player - in Unix milliseconds time format.
+championLevel	int	Champion level for specified player and champion combination.
+championPoints	int	Total number of champion points for this player and champion combination - they are used to determine championLevel.
+championPointsSinceLastLevel	long	Number of points earned since current level has been achieved.
+markRequiredForNextLevel	int	
+championSeasonMilestone	int	
+nextSeasonMilestone	NextSeasonMilestonesDto	
+tokensEarned	int	The token earned for this champion at the current championLevel. When the championLevel is advanced the tokensEarned resets to 0.
+milestoneGrades	List[string]	
+NextSeasonMilestonesDto - This object contains required next season milestone information.
+Name	Data Type	Description
+requireGradeCounts	object	
+rewardMarks	int	Reward marks.
+bonus	boolean	Bonus.
+rewardConfig	RewardConfigDto	Reward configuration.
+RewardConfigDto - This object contains required reward config information.
+Name	Data Type	Description
+rewardValue	string	Reward value
+rewardType	string	Reward type
+maximumReward	int	Maximun reward
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+string	
+Query Parameters
+Name	Value	Data Type	Description
+count
+optional
+int	Number of entries to retrieve, defaults to 3.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/champion-mastery/v4/scores/by-puuid/{encryptedPUUID}Get a player's total champion mastery score, which is the sum of individual champion mastery levels.
+Jump to Inputs
+Response Classes
+Return value: int
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+
+----
+
+clash-v1Collapse OperationsExpand Operations
+GET /lol/clash/v1/players/by-puuid/{puuid}Get players by puuid
+Jump to Inputs
+Implementation Notes
+This endpoint returns a list of active Clash players for a given PUUID. If a summoner registers for multiple tournaments at the same time (e.g., Saturday and Sunday) then both registrations would appear in this list.
+
+Response Classes
+Return value: List[PlayerDto]
+PlayerDto
+Name	Data Type	Description
+puuid	string	
+teamId	string	
+position	string	(Legal values: UNSELECTED, FILL, TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY)
+role	string	(Legal values: CAPTAIN, MEMBER)
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+puuid
+required
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/clash/v1/teams/{teamId}Get team by ID.
+Jump to Inputs
+Response Classes
+Return value: TeamDto
+TeamDto
+Name	Data Type	Description
+id	string	
+tournamentId	int	
+name	string	
+iconId	int	
+tier	int	
+captain	string	Summoner ID of the team captain.
+abbreviation	string	
+players	List[PlayerDto]	Team members.
+PlayerDto
+Name	Data Type	Description
+puuid	string	
+position	string	(Legal values: UNSELECTED, FILL, TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY)
+role	string	(Legal values: CAPTAIN, MEMBER)
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+teamId
+required
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/clash/v1/tournamentsGet all active or upcoming tournaments.
+Returns a list of active and upcoming tournaments.
+Jump to Inputs
+Response Classes
+Return value: List[TournamentDto]
+TournamentDto
+Name	Data Type	Description
+id	int	
+themeId	int	
+nameKey	string	
+nameKeySecondary	string	
+schedule	List[TournamentPhaseDto]	Tournament phase.
+TournamentPhaseDto
+Name	Data Type	Description
+id	int	
+registrationTime	long	
+startTime	long	
+cancelled	boolean	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/clash/v1/tournaments/by-team/{teamId}Get tournament by team ID.
+Jump to Inputs
+Response Classes
+Return value: TournamentDto
+TournamentDto
+Name	Data Type	Description
+id	int	
+themeId	int	
+nameKey	string	
+nameKeySecondary	string	
+schedule	List[TournamentPhaseDto]	Tournament phase.
+TournamentPhaseDto
+Name	Data Type	Description
+id	int	
+registrationTime	long	
+startTime	long	
+cancelled	boolean	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+teamId
+required
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/clash/v1/tournaments/{tournamentId}Get tournament by ID.
+Jump to Inputs
+Response Classes
+Return value: TournamentDto
+TournamentDto
+Name	Data Type	Description
+id	int	
+themeId	int	
+nameKey	string	
+nameKeySecondary	string	
+schedule	List[TournamentPhaseDto]	Tournament phase.
+TournamentPhaseDto
+Name	Data Type	Description
+id	int	
+registrationTime	long	
+startTime	long	
+cancelled	boolean	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+tournamentId
+required
+int	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+-----
+
+league-exp-v4Collapse OperationsExpand Operations
+GET /lol/league-exp/v4/entries/{queue}/{tier}/{division}Get all the league entries.
+Jump to Inputs
+Response Classes
+Return value: Set[LeagueEntryDTO]
+LeagueEntryDTO
+Name	Data Type	Description
+leagueId	string	
+summonerId	string	Player's summonerId (Encrypted)
+puuid	string	Player's encrypted puuid.
+queueType	string	
+tier	string	
+rank	string	The player's division within a tier.
+leaguePoints	int	
+wins	int	Winning team on Summoners Rift. First placement in Teamfight Tactics.
+losses	int	Losing team on Summoners Rift. Second through eighth placement in Teamfight Tactics.
+hotStreak	boolean	
+veteran	boolean	
+freshBlood	boolean	
+inactive	boolean	
+miniSeries	MiniSeriesDTO	
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+queue
+required
+
+string	Note that the queue value must be a valid ranked queue.
+tier
+required
+
+string	
+division
+required
+
+string	
+Query Parameters
+Name	Value	Data Type	Description
+page
+optional
+1
+int	Defaults to 1. Starts with page 1.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+
+
+---
+league-v4Collapse OperationsExpand Operations
+GET /lol/league/v4/challengerleagues/by-queue/{queue}Get the challenger league for given queue.
+Jump to Inputs
+Response Classes
+Return value: LeagueListDTO
+LeagueListDTO
+Name	Data Type	Description
+leagueId	string	
+entries	List[LeagueItemDTO]	
+tier	string	
+name	string	
+queue	string	
+LeagueItemDTO
+Name	Data Type	Description
+freshBlood	boolean	
+wins	int	Winning team on Summoners Rift.
+miniSeries	MiniSeriesDTO	
+inactive	boolean	
+veteran	boolean	
+hotStreak	boolean	
+rank	string	
+leaguePoints	int	
+losses	int	Losing team on Summoners Rift.
+puuid	string	Player's encrypted puuid.
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+queue
+required
+
+RANKED_SOLO_5x5
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+ssafy-draft-go
+Include API key (?)
+Query Param Header Param Not required
+ 
+Request URL
+https://kr.api.riotgames.com/lol/league/v4/challengerleagues/by-queue/RANKED_SOLO_5x5?api_key=RGAPI-4e5e1173-0b0d-4143-b4fd-a7df78061011
+Request Headers
+{
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Accept-Language": "ko,en-US;q=0.9,en;q=0.8",
+    "Accept-Charset": "application/x-www-form-urlencoded; charset=UTF-8",
+    "Origin": "https://developer.riotgames.com"
+}
+Response Code
+200
+Response Headers
+{
+    "Date": "Mon, 12 Jan 2026 13:14:34 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Headers": "User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+    "Access-Control-Allow-Methods": "GET, PUT, DELETE, POST, OPTIONS",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+    "set-cookie": "__cf_bm=qLAuS6CURJiBziacsJBK9chzNoAjaKEfAC4l1urLKJU-1768223674.754998-1.0.1.1-MRoT_ZCuOU.dOf0amHtAPQ4uRPDDATQNYcrxCjOJa_6cJp8zJMS7OH4mwFpRC1iWseYAqBNCy130cKyFm6dlxWLyq0gyW6_Xhsw0x2KiyehSj1lkuCpjZBnWHgMlWqZ3; HttpOnly; Secure; Path=/; Domain=api.riotgames.com; Expires=Mon, 12 Jan 2026 13:44:34 GMT",
+    "Content-Encoding": "gzip",
+    "Vary": "Accept-Encoding",
+    "X-App-Rate-Limit": "100:120,20:1",
+    "X-App-Rate-Limit-Count": "1:120,1:1",
+    "X-Method-Rate-Limit": "500:600,30:10",
+    "X-Method-Rate-Limit-Count": "1:600,1:10",
+    "cf-cache-status": "DYNAMIC",
+    "Server": "cloudflare",
+    "CF-RAY": "9bcceaef38affef9-PDX"
+}
+Response Body
+{
+    "tier": "CHALLENGER",
+    "leagueId": "7eab3e85-52f5-3f82-b665-2e27da2f808e",
+    "queue": "RANKED_SOLO_5x5",
+    "name": "LeBlanc's Brutes",
+    "entries": [
+        {
+            "puuid": "0uqc3L_8bhKjIBDWKZadc2G9qiwqf2mVilADzvV4f1NUrDHyr6kNzAXnzUhi2sWKzTeBI7STvG88qA",
+            "leaguePoints": 1116,
+            "rank": "I",
+            "wins": 78,
+            "losses": 58,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "n68mGZIxjHdAgu_aXHmtLwGbW7w4jWOThyP53a6iAEuRf-j2m5Ma9TpXUZI4qDgmPQ_0MnEod_bxQQ",
+            "leaguePoints": 1105,
+            "rank": "I",
+            "wins": 68,
+            "losses": 57,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "Kwu2y9wpjT771A-moRTlTk5phnP1-0kBlixMENvdCMS_6Fmd3xoRVxLKlQmZW8nFAAX7gBzT2DScxA",
+            "leaguePoints": 1084,
+            "rank": "I",
+            "wins": 59,
+            "losses": 40,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "1Kz7g0hZj7jRq_KDIMepYwzTY7BnBVsIUG8zP0Im7gvvf4nbgdGlmyngM2lgebthd1SgtuEoy3t_RA",
+            "leaguePoints": 1027,
+            "rank": "I",
+            "wins": 55,
+            "losses": 30,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "kJEWnDiRYPM359pMuzC-Ydt72Ec3Q2nCFITjQJolnGqYc-VVTtFsF2Fo6v8sO_EFWftvCgktVnzAhg",
+            "leaguePoints": 1001,
+            "rank": "I",
+            "wins": 64,
+            "losses": 39,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "yUc8Ox2C81r6a3eDQyri6sqL15EOnX-6GVtVVjK_l44Acj2skbv_eO_FBWWcJ6vveWh150IBgj81tg",
+            "leaguePoints": 985,
+            "rank": "I",
+            "wins": 62,
+            "losses": 28,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "UnPyf5PYVZwaKtMl_4pda1iincryOIuyxVrAFUzcIRIY3JkRAIVtyzXsDu6YROhfzXXLd5dbtDr2oQ",
+            "leaguePoints": 973,
+            "rank": "I",
+            "wins": 65,
+            "losses": 51,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "0Z1W6ndQB9ybhZVqyygf8YABNzOUptlGzJp6o9f_IlF5hKqn52EbMIJD2YCutA5WxgtyJpBq-nDq6w",
+            "leaguePoints": 970,
+            "rank": "I",
+            "wins": 64,
+            "losses": 42,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "OYBbRthu2KHWIJqPlOtCut3X6Gw9qU6wPNgQIsijjxSPpmmTVLGbSapW4HWLinYOCQ9Bhlh1nowP0w",
+            "leaguePoints": 927,
+            "rank": "I",
+            "wins": 69,
+            "losses": 61,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "eeDMG9MxdOyJsxVlSSvAigyHK6jYfmBj90ivhZf-l3ANdECTGPcTaxsME5Qw4yysEZMobxlRtFpckw",
+            "leaguePoints": 911,
+            "rank": "I",
+            "wins": 56,
+            "losses": 33,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "NNoe2jk-jFIBr5c74mou6_aJvAKI1j4YVcg74uRw8q39TFs2SL49xNGb33KenOGYO0HGnCVyaWa4kA",
+            "leaguePoints": 910,
+            "rank": "I",
+            "wins": 66,
+            "losses": 53,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "t7i--zRDUkckr1_y-kQIWJ1JcnUsJvUXyV6e8VN1q6ubxfu9-mdZ4GIIa76Ls0mncWt1hAs2XDqAMw",
+            "leaguePoints": 865,
+            "rank": "I",
+            "wins": 58,
+            "losses": 31,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "yQqNnobdXKVpTJTIJm34hN34iLnYN0iNme_iYG5Ft-FTZGCoT9CPoqemPkOt494Xgl2zo4PKuMIVYA",
+            "leaguePoints": 860,
+            "rank": "I",
+            "wins": 63,
+            "losses": 49,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "fUPCNKV0f9R7x-_xtkHM1ZSds7ahAKkZWFQqroqphxkSH7FIrwkuqDP0W_Z8jvFBzZ7DrqF7xt1EiQ",
+            "leaguePoints": 848,
+            "rank": "I",
+            "wins": 58,
+            "losses": 34,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "x-L9-hNkbxH8h0_mhWLFAYDejflr-N-3HuDcMwRcipPKLGp8xil6qap6gEePyuSTmcOXAym1GmAEQA",
+            "leaguePoints": 844,
+            "rank": "I",
+            "wins": 61,
+            "losses": 44,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "KWoY6ZSLZxNcy_8XV2drfQwsBfyhHF5qpxG-Y7yLcWUK8BFR4stWVrRr_f2brAsUPzuJxjEiEJjdsQ",
+            "leaguePoints": 844,
+            "rank": "I",
+            "wins": 54,
+            "losses": 28,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "UQdW-bE7FLKQb9jheiONhn_2X-VQExGcOUM09uKN37WPVt7CyTsXLNCDEU1vsts3Ua--Vf-HUojImw",
+            "leaguePoints": 824,
+            "rank": "I",
+            "wins": 49,
+            "losses": 23,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "eGa8xO74GYHFrUgNCAadfMmwbnGET4JWsFevvQEpSbD6xmlPaD0rxn1GMC_XsNawCMTnQltQ4aicuw",
+            "leaguePoints": 804,
+            "rank": "I",
+            "wins": 52,
+            "losses": 4,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "SF7qxDzu4ldim2v4zqDT12t9VpwZ8OB7HzZ5TOdVg0GDXtYqBy0Poa38CcxKVcHAF2p1syNHeq-PKg",
+            "leaguePoints": 800,
+            "rank": "I",
+            "wins": 55,
+            "losses": 34,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "QMbQTgaUBwGtH_DegwUSmAxD4MlY9cTGpA7Ybiced6U49LPKuPn7AMvyYRbuxloNkIoOK3slGQr6vg",
+            "leaguePoints": 789,
+            "rank": "I",
+            "wins": 71,
+            "losses": 56,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "_0pJ0DVRU_ZHanOMZ5HZw-LxEyhE5XFHAscVVA73HGAKfYX95LWaUhKbBb8JAojMwvDumttEJNyF4Q",
+            "leaguePoints": 789,
+            "rank": "I",
+            "wins": 52,
+            "losses": 29,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ytCmXuMMiPBnHiRYQGajLF8cXXi8pjenZFvK0ksdIZ49w-W9FiAk1eFmRclEVvU6ha6SUf9NWIUSRQ",
+            "leaguePoints": 779,
+            "rank": "I",
+            "wins": 65,
+            "losses": 51,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "FLxaPz6IpK9vQoSOdONE9c5BXy0VUwxbdRJK70EWKwJjxetHqMVKC9sqMXUty9Z2bX0DF_64f1z5DQ",
+            "leaguePoints": 775,
+            "rank": "I",
+            "wins": 55,
+            "losses": 41,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "gclOBRmWFL8Esnstdh91IukA7bDp0poEp3j23C1hdO9a6CKbrprFYC6t4jSbhLM9oPmk9Bv4_cNQdg",
+            "leaguePoints": 770,
+            "rank": "I",
+            "wins": 50,
+            "losses": 37,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "ZKhsohlpYTBpZ_O5q2jt_ftcBURbMLDu2lIZ5mzBLzVh0q6q0MCbdBd2WRPiS_Rl98uIGtGsq5Tqzw",
+            "leaguePoints": 769,
+            "rank": "I",
+            "wins": 59,
+            "losses": 49,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "HTgf4YWQaqfxm52l-boMQ2e2uMbaU6OtEf2tj063Vf7375TXccc6__Ror5il4nsyCb-NUgCbGHAANA",
+            "leaguePoints": 763,
+            "rank": "I",
+            "wins": 63,
+            "losses": 52,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ZL7jfmt7gxPobKhhISMX6-76l37Cz4W6EwPGMeMgXqgwX5XxINIOmv4tFDPzROSDmFDNag5c75O0TA",
+            "leaguePoints": 757,
+            "rank": "I",
+            "wins": 54,
+            "losses": 36,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "VgqUx8nxzxFI4laCcZX66J94YBJ2pTaMLoP--bac9BSSVGqh7hrax3rGf6cX35Ch_EHHHUlfq_IwlQ",
+            "leaguePoints": 751,
+            "rank": "I",
+            "wins": 54,
+            "losses": 40,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "xQwSIT7vBfu6MEenEOdBTtVVq-ejUsrMmPyROoZBGZ5NHCJOb0rSyE1pmxtErTQceocJ_32VZN_X6w",
+            "leaguePoints": 741,
+            "rank": "I",
+            "wins": 48,
+            "losses": 31,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "3phyveM_1-AMJcvDcHy581ZmS7iFqUJIGAY50V1WmuIz1-wqXd_k8LOMy766WqmRtGYn50sEbgwJ2Q",
+            "leaguePoints": 738,
+            "rank": "I",
+            "wins": 42,
+            "losses": 18,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ccmRKfCLih81n-YVJbgTVVyfgSZS4NxeTxfV-APlh5cCZ_bVQehyQ0Vnbd6iqnV2DuOPvM4f9YrljA",
+            "leaguePoints": 737,
+            "rank": "I",
+            "wins": 58,
+            "losses": 37,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "gZ2VL_TEw4qr1jJIvLG7AT6I-H3SnN2pLnQk7ddpiNs97zZCP_rmQqykMk1-2vW4VMoekVsssqjoWQ",
+            "leaguePoints": 736,
+            "rank": "I",
+            "wins": 62,
+            "losses": 57,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ZAdHk90jXhzPDw66jTHRLBOpoXmhdEKyBSUoRvXGMWrQlGKzDGujwHVLQaRWc7EV9iAb5uXa_71W8A",
+            "leaguePoints": 734,
+            "rank": "I",
+            "wins": 54,
+            "losses": 45,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "2sHMkkwzEFNSdaYRiyhLN1z0iYxRO2z1YmKkwlPyitv8t7soi3RjWxLED7IZTnGfomNFcjXoieQx5g",
+            "leaguePoints": 732,
+            "rank": "I",
+            "wins": 55,
+            "losses": 47,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "w5nF36F2DnTnEMK5b_aeCwIqautS-tmfuDLwNPmdmxun_1nb13Wtsf9t2nrWzWYKaUa1scS_CL_6_w",
+            "leaguePoints": 731,
+            "rank": "I",
+            "wins": 53,
+            "losses": 42,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "gDsS2gIifr0ukUU-eNfHSEoF1UGmeoIAQTVuv5TKs6jAh9hCZKhAyR3HoL8i-L11SIiBM5g0l8pwMQ",
+            "leaguePoints": 720,
+            "rank": "I",
+            "wins": 47,
+            "losses": 29,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "PPEbUqIOuGY-tAwfd6SCTSFvkgiuA7FJP1OVQsB9gPjc4C5ilQIQrYp6pwc59zvVp0J18tUlLUzMzg",
+            "leaguePoints": 704,
+            "rank": "I",
+            "wins": 55,
+            "losses": 39,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "q7ON5871QKH66-uTgTY3J_RqQjKrPRTIIlW3C8h_PLvTZHnSSaSmpqmg3Yp5FGXtsooUCwb3Yg_L_w",
+            "leaguePoints": 693,
+            "rank": "I",
+            "wins": 45,
+            "losses": 21,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "M6eq7Hk4sE9vbx_Xfi8qsnKRj32gjTqIhZ2owrSy_jw-GlBpLdTiYj5T8oFcJVBBRCP2vV3tn4R3vQ",
+            "leaguePoints": 683,
+            "rank": "I",
+            "wins": 66,
+            "losses": 58,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ZR1ui0rtaU37aEZEIiVcxM6WvUWc_1AS_U_8ggk2sR5fdhcRfD6pn83zxL6m5-75K-HvgrKeBWmmqg",
+            "leaguePoints": 676,
+            "rank": "I",
+            "wins": 62,
+            "losses": 45,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "7K1vbfrcuMlU2P8JYEvFV_-r2ruJP6dZPPNfURx0zp-w-B-LFvU8VuoEqBm_LkuXlSYoEnBzHr0jPw",
+            "leaguePoints": 668,
+            "rank": "I",
+            "wins": 57,
+            "losses": 33,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "4CaAJ5tUA6ihft7bO-wujk_GBIUBcCGVYekKNc-2qQtLLBXim_xlr6UJvv_dLXcsPipla3SW8r-8dg",
+            "leaguePoints": 666,
+            "rank": "I",
+            "wins": 48,
+            "losses": 24,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "MM-UN33PaXWgf3gDDJNPqm079B7fYQBVSDPJkgesiKZVkvrNoftJqnn3qfN0oTWU-TUqwzWxTfhkHw",
+            "leaguePoints": 649,
+            "rank": "I",
+            "wins": 49,
+            "losses": 32,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "0ftXi-QolXYgc-8Mk7BH2QQFmaV9xnVC1PdA6EwAfTJf-s9jvMmYWg9USQ5Clrre4jYoUyVAQXJ2aA",
+            "leaguePoints": 648,
+            "rank": "I",
+            "wins": 47,
+            "losses": 26,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "EBdK6qQczH9hyvQnjESiZcS6ZZsusvPql0POjchQEZVWktjjPvJh1glw2qxNFag-gJ3wXRLyxal7Yg",
+            "leaguePoints": 643,
+            "rank": "I",
+            "wins": 47,
+            "losses": 26,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "ruon9co4ZFw5gtKxM3Hdi-yo31seaIF48Dw6zj9gVieeeF0CqXJZEn252L3PKsCGAQNz2htPir37EQ",
+            "leaguePoints": 628,
+            "rank": "I",
+            "wins": 48,
+            "losses": 30,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "XPbQbWrSNJPBUCXJUhxXU06Xa87Wofdv4e_mkQJQpLPUvbs42PjwP1DrXvIMAOcB4WDwKhGiIJOygg",
+            "leaguePoints": 626,
+            "rank": "I",
+            "wins": 42,
+            "losses": 27,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ju9FNov5RGnz5LL1QyUznrqryvpijI_TEeJRnnowYhp9DW3ZilK6LZBf79PLmXTbZHacZ2zPO7pDhA",
+            "leaguePoints": 619,
+            "rank": "I",
+            "wins": 40,
+            "losses": 27,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "sSf7nWyWshMh2iVKxy4hCM7nbqiGPVjgTdw3yuirMwmn2E5OvO604dKT5WGALDaBRBWfx9M4dpVOPA",
+            "leaguePoints": 614,
+            "rank": "I",
+            "wins": 60,
+            "losses": 40,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "GzkXPCaZw4e5YlkSkXrf9uQAtz-LNWO0oiAOCFeeHgX27jX3wIn_FhCTPrMs89GiTksj-CsTQJn75g",
+            "leaguePoints": 610,
+            "rank": "I",
+            "wins": 73,
+            "losses": 64,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ovVvB5QexSQRKQ4e-BXJACzc9sADJY0bKMfBpttwm4J0nT0R2tumrfuz9NnLFFBU1Z5igTLo5zZSng",
+            "leaguePoints": 609,
+            "rank": "I",
+            "wins": 48,
+            "losses": 33,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "7tL0cEN3zy2KAzADHjyCtFNxR8w4bVsFcuY8mLM1ebkQQmFg01rdZFgEtS-aWtoCOa078TatVm2rZg",
+            "leaguePoints": 604,
+            "rank": "I",
+            "wins": 59,
+            "losses": 51,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "OoJfOvk_c--NY4rzkQdUWECkkUBq5GEx4EAKVmrgDIB9N-KAc3DFuaDZaIez7OaLw6PSxx_4hUFyfg",
+            "leaguePoints": 598,
+            "rank": "I",
+            "wins": 46,
+            "losses": 29,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "ScKC1I0bhnXUlCpCltsY2SXiF_PvqRibYXxmA7_pql8oVdamLHZFw9XMerA-FVm4QJ_wc_fpnF3kDQ",
+            "leaguePoints": 589,
+            "rank": "I",
+            "wins": 39,
+            "losses": 21,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "EuFINZ7_Y1LtJQTkDohDB2rygrJT1YiqMzT2fhRtrytBxtntYfvrXRlt3oHWN-hqMptU9hWGe2UbpA",
+            "leaguePoints": 587,
+            "rank": "I",
+            "wins": 49,
+            "losses": 29,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "wm7AKsYI_B2nd8SW0VnjNpKeEwPVdTA9aEqLv3BwwNHaGkI26XhlE0Z7v6ROUeHE3oeHmhdcA7xXLw",
+            "leaguePoints": 587,
+            "rank": "I",
+            "wins": 47,
+            "losses": 28,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "o2C_xCDr5S814IZqAGwgoKSToQ3peVwv3XdwNrYPRx-HEOLhRPwIbCoIXfZmmCKUlksN85GhE8R5cg",
+            "leaguePoints": 584,
+            "rank": "I",
+            "wins": 48,
+            "losses": 30,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "WmvMArXAP7pX0S3t4_nm8ObvMqrVc-ulyYJ2DYyVvkO7VwqY-HsXkOe-qcCY-mpcYe5O9G6KxJb_Qg",
+            "leaguePoints": 570,
+            "rank": "I",
+            "wins": 50,
+            "losses": 39,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "GQjqwo0ZIVmItMseYcMqNvrc95B0fxcDzIXET0qb6fBe7EULluNZAqosz35ioULlMgD8IfRFg6mbag",
+            "leaguePoints": 562,
+            "rank": "I",
+            "wins": 47,
+            "losses": 29,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "mQleCydJ44YOr2dTVCFSsqDYT1TkhTBbRghbCLrXpOYZxKizcEUBv2BSoSASolrC7t2X5bAQKuRhVg",
+            "leaguePoints": 561,
+            "rank": "I",
+            "wins": 46,
+            "losses": 33,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "8e4wVjoPbrwgzfLMEKJPWQ8LzEeUWhljnWq32IeO2k2ZiNRc721Bk6CxBZLAk_VUyyqHk7ZXTFOQ2w",
+            "leaguePoints": 557,
+            "rank": "I",
+            "wins": 58,
+            "losses": 53,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "d99dDIleXh5XLG9XMjlMUt8x0guACqvUAoXf01-derKm5M47jKtkIOjGdwu6hmSXqGxC8tQ-aqY_jg",
+            "leaguePoints": 556,
+            "rank": "I",
+            "wins": 51,
+            "losses": 51,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "b6ZczQlgdlNUNhtNNYohlDTZdioNY0jUfWbxx1ga-BbzbethyZMsFcq_rylxXolRBn3lkO_A1yiiUw",
+            "leaguePoints": 555,
+            "rank": "I",
+            "wins": 37,
+            "losses": 24,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "5XPE37f_qfNVdGamxX1-DsT3-basyAKjW54nwYpJzEmXJMKVXsvEQ0Oo-qFkaNQNzM3LOEUmQJzUJg",
+            "leaguePoints": 547,
+            "rank": "I",
+            "wins": 47,
+            "losses": 27,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "CfGkxFVG8WhMwB1uoK6xiFbuRUxm_mHGEEhRpXj-1j70Vn25WBUWdRH0b7ETOjA0JS_U8KML2rGwbQ",
+            "leaguePoints": 539,
+            "rank": "I",
+            "wins": 45,
+            "losses": 27,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "so_SJcfdzZsRMYNimuXYzAZCIOhEAewb2-DLLwPfE0rNATBWs6fNAsM04sX83bIkEKJ-ccLDEmCM1g",
+            "leaguePoints": 533,
+            "rank": "I",
+            "wins": 49,
+            "losses": 33,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "fhE0991MCdWVSF09UWmspw7RLHYyPrim127U6bk4Bst6HnlAiE2GJZRd9B4aeQVs6Td8bxyfW6QuNQ",
+            "leaguePoints": 531,
+            "rank": "I",
+            "wins": 41,
+            "losses": 21,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "nY5u6Dkp06uMFlwlJwbkMJQZCbjoZNH3V-hql8wl2Hkn8T54auEK3roUlzquA3sJH_OzKBIVWclLcA",
+            "leaguePoints": 526,
+            "rank": "I",
+            "wins": 43,
+            "losses": 28,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "B7WHnv8yMdI7G6FvmZpbG-Jm3--CH93Ot1M-EKQGc6ZQjr2dqO4UteLK_Q6deEeKt4WiCj7aGllqEg",
+            "leaguePoints": 522,
+            "rank": "I",
+            "wins": 58,
+            "losses": 39,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "usYiL930IOtujGljFWNaEPDSpM6KxYWgfqsav6He1RAOQrOk2Y2WFQ8eshp2P10df4-gXLqnJup7pQ",
+            "leaguePoints": 522,
+            "rank": "I",
+            "wins": 48,
+            "losses": 36,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "gPEMXUorPcI_6JmEhJT-6feP2FSV4Q8ev5i6GEOXNFABm0tqq-TV8LMfY4beNf7MQ9gX6xaOzlJ2IA",
+            "leaguePoints": 517,
+            "rank": "I",
+            "wins": 47,
+            "losses": 35,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "yYSsgaRTQj5crFifPPFh9wb7P1QTe6lMin4e6ZlyX3PxKBvhX9gW5krJ2z62E90JcC7xu2Urd6FTXQ",
+            "leaguePoints": 515,
+            "rank": "I",
+            "wins": 36,
+            "losses": 24,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "LrXXjgDR77K57txhQIYts9jtHGcBR3cr5nMBrGP0xVVDhNpPFtdXuehxzRVmRyzqHJwAyLClWzLPhw",
+            "leaguePoints": 513,
+            "rank": "I",
+            "wins": 41,
+            "losses": 18,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "tnfbUMgiBHhRVg_azzlO1EjjZQMQC68RXNJi1AJHIValOWDsKhgXfIqX15RwNOECDd8NpoVwyfs68g",
+            "leaguePoints": 512,
+            "rank": "I",
+            "wins": 40,
+            "losses": 28,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "RQFeqQTqQHxae1sAvY2SbguNmObBykStnsHN5HaqRAL0klmK8BY334GKU2mltY9jD2zgkwPPG0E32g",
+            "leaguePoints": 512,
+            "rank": "I",
+            "wins": 36,
+            "losses": 16,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "_xnmynGIgmdy9fieC92xR5RPAX7Iu9B4z67tf9ZsFBwEIuASoMG_r1sl8z41moOhPGEC7eBfdrSX1w",
+            "leaguePoints": 512,
+            "rank": "I",
+            "wins": 35,
+            "losses": 22,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "KntvLP_TX3upuixVG2zAgFekeup1AQ032XhEXKd7VTBOJF6b7eXPPWhoVduxvMbo0YCTMoDCzwdznQ",
+            "leaguePoints": 509,
+            "rank": "I",
+            "wins": 48,
+            "losses": 32,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": true
+        },
+        {
+            "puuid": "tvmFbfMWiOYN43BZpjZ9d2OrY5BnSQWsFcdEhC8AnU1QvZD0zbSbsHcB43AZMWtsD7c8c1W7FhSOSQ",
+            "leaguePoints": 508,
+            "rank": "I",
+            "wins": 47,
+            "losses": 35,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "rERDPHNHTkg0uYmLt5T6Y7MvLJsffvvCcjKwyc7pY4r-KOEbWbUq4iJJKvjdt_PB4cBuZv-CSMH7ag",
+            "leaguePoints": 504,
+            "rank": "I",
+            "wins": 40,
+            "losses": 21,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "B4-6qAs6xd_hi3PtJWb-5oSC50SpglUfZGHONKeLfcES7lTofd-20gxapMk69UWP_l_KCRxT3NDDtA",
+            "leaguePoints": 502,
+            "rank": "I",
+            "wins": 41,
+            "losses": 22,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "k9cS7MdKglLp8WYq0RQmyDBhPVtuJNcQ9u7hzVfZ3qNGLowh-r40e9Pyf62EMPw44AXdSdARuZo-SQ",
+            "leaguePoints": 490,
+            "rank": "I",
+            "wins": 42,
+            "losses": 31,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "68Vw0MiunxvwGpjIqiyDQA64_0gnCxfdptI9V8v8Lyc6fe8b_OcUFYzkydKUeCFmZDZvNkjls1YbRw",
+            "leaguePoints": 477,
+            "rank": "I",
+            "wins": 45,
+            "losses": 41,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "cWIziyBaBf58s8DlLpfIubaFHxCmYSu8ks_MyKhFIikot1cwgbfL7VcF-5rglRr8QHj6PQzSHg5H6A",
+            "leaguePoints": 442,
+            "rank": "I",
+            "wins": 58,
+            "losses": 56,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        },
+        {
+            "puuid": "D8TrojOo9yiBqMeaUGBGJC1Bq0Ktqraj-qj2tZE6twmsDv0F3MGjD5w-4krFI4Afo0a6YP5yhCLEMQ",
+            "leaguePoints": 432,
+            "rank": "I",
+            "wins": 58,
+            "losses": 65,
+            "veteran": false,
+            "inactive": false,
+            "freshBlood": true,
+            "hotStreak": false
+        }
+    ]
+}
+GET /lol/league/v4/entries/by-puuid/{encryptedPUUID}Get league entries in all queues for a given puuid
+Jump to Inputs
+Response Classes
+Return value: Set[LeagueEntryDTO]
+LeagueEntryDTO
+Name	Data Type	Description
+leagueId	string	
+puuid	string	Player's encrypted puuid.
+queueType	string	
+tier	string	
+rank	string	The player's division within a tier.
+leaguePoints	int	
+wins	int	Winning team on Summoners Rift.
+losses	int	Losing team on Summoners Rift.
+hotStreak	boolean	
+veteran	boolean	
+freshBlood	boolean	
+inactive	boolean	
+miniSeries	MiniSeriesDTO	
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+ptxnOLLPyymVI2DuETc5NHaGgwUIzfJBiZiwk3-6gVTExAnIbMMrov2kZommKYRqQuWiMYnpy1TBoQ
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+ssafy-draft-go
+Include API key (?)
+Query Param Header Param Not required
+ 
+Request URL
+https://kr.api.riotgames.com/lol/league/v4/entries/by-puuid/ptxnOLLPyymVI2DuETc5NHaGgwUIzfJBiZiwk3-6gVTExAnIbMMrov2kZommKYRqQuWiMYnpy1TBoQ?api_key=RGAPI-4e5e1173-0b0d-4143-b4fd-a7df78061011
+Request Headers
+{
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Accept-Language": "ko,en-US;q=0.9,en;q=0.8",
+    "Accept-Charset": "application/x-www-form-urlencoded; charset=UTF-8",
+    "Origin": "https://developer.riotgames.com"
+}
+Response Code
+200
+Response Headers
+{
+    "Date": "Mon, 12 Jan 2026 13:16:26 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Headers": "User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+    "Access-Control-Allow-Methods": "GET, PUT, DELETE, POST, OPTIONS",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+    "set-cookie": "__cf_bm=ESYDvGu_dpFFFpCg5PeHksP.EqCn2nSdUvrUD3dkKM0-1768223786.655307-1.0.1.1-WqSxmak6f9Wfg3cEqLTdra.0Po_Z.iAk0bJy_dsSHvpO.g5cAjP_IIbhKEWc5KUvVWs_OYFLOqgg40StcwVaGg1aa2uTGhxMDrq33ipO24pmJtlV570FJs_PlYcYPu6L; HttpOnly; Secure; Path=/; Domain=api.riotgames.com; Expires=Mon, 12 Jan 2026 13:46:26 GMT",
+    "Content-Encoding": "gzip",
+    "Vary": "Accept-Encoding",
+    "X-App-Rate-Limit": "100:120,20:1",
+    "X-App-Rate-Limit-Count": "3:120,1:1",
+    "X-Method-Rate-Limit": "20000:10,1200000:600",
+    "X-Method-Rate-Limit-Count": "1:10,2:600",
+    "cf-cache-status": "DYNAMIC",
+    "Server": "cloudflare",
+    "CF-RAY": "9bccedaa9f83613d-PDX"
+}
+Response Body
+[
+    {
+        "leagueId": "de5a993f-a014-4aaf-b00b-6e21a4d68052",
+        "queueType": "RANKED_SOLO_5x5",
+        "tier": "DIAMOND",
+        "rank": "IV",
+        "puuid": "ptxnOLLPyymVI2DuETc5NHaGgwUIzfJBiZiwk3-6gVTExAnIbMMrov2kZommKYRqQuWiMYnpy1TBoQ",
+        "leaguePoints": 80,
+        "wins": 6,
+        "losses": 5,
+        "veteran": false,
+        "inactive": false,
+        "freshBlood": true,
+        "hotStreak": false
+    }
+]
+GET /lol/league/v4/entries/{queue}/{tier}/{division}Get all the league entries.
+Jump to Inputs
+Response Classes
+Return value: Set[LeagueEntryDTO]
+LeagueEntryDTO
+Name	Data Type	Description
+leagueId	string	
+puuid	string	Player's encrypted puuid.
+queueType	string	
+tier	string	
+rank	string	The player's division within a tier.
+leaguePoints	int	
+wins	int	Winning team on Summoners Rift.
+losses	int	Losing team on Summoners Rift.
+hotStreak	boolean	
+veteran	boolean	
+freshBlood	boolean	
+inactive	boolean	
+miniSeries	MiniSeriesDTO	
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+division
+required
+
+string	
+tier
+required
+
+string	
+queue
+required
+
+string	Note that the queue value must be a valid ranked queue.
+Query Parameters
+Name	Value	Data Type	Description
+page
+optional
+1
+int	Defaults to 1. Starts with page 1.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/league/v4/grandmasterleagues/by-queue/{queue}Get the grandmaster league of a specific queue.
+Jump to Inputs
+Response Classes
+Return value: LeagueListDTO
+LeagueListDTO
+Name	Data Type	Description
+leagueId	string	
+entries	List[LeagueItemDTO]	
+tier	string	
+name	string	
+queue	string	
+LeagueItemDTO
+Name	Data Type	Description
+freshBlood	boolean	
+wins	int	Winning team on Summoners Rift.
+miniSeries	MiniSeriesDTO	
+inactive	boolean	
+veteran	boolean	
+hotStreak	boolean	
+rank	string	
+leaguePoints	int	
+losses	int	Losing team on Summoners Rift.
+puuid	string	Player's encrypted puuid.
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+queue
+required
+
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/league/v4/leagues/{leagueId}Get league with given ID, including inactive entries.
+Consistently looking up league ids that don't exist will result in a blacklist.
+Jump to Inputs
+Response Classes
+Return value: LeagueListDTO
+LeagueListDTO
+Name	Data Type	Description
+leagueId	string	
+entries	List[LeagueItemDTO]	
+tier	string	
+name	string	
+queue	string	
+LeagueItemDTO
+Name	Data Type	Description
+freshBlood	boolean	
+wins	int	Winning team on Summoners Rift.
+miniSeries	MiniSeriesDTO	
+inactive	boolean	
+veteran	boolean	
+hotStreak	boolean	
+rank	string	
+leaguePoints	int	
+losses	int	Losing team on Summoners Rift.
+puuid	string	Player's encrypted puuid.
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+leagueId
+required
+string	The UUID of the league.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lol/league/v4/masterleagues/by-queue/{queue}Get the master league for given queue.
+Jump to Inputs
+Response Classes
+Return value: LeagueListDTO
+LeagueListDTO
+Name	Data Type	Description
+leagueId	string	
+entries	List[LeagueItemDTO]	
+tier	string	
+name	string	
+queue	string	
+LeagueItemDTO
+Name	Data Type	Description
+freshBlood	boolean	
+wins	int	Winning team on Summoners Rift.
+miniSeries	MiniSeriesDTO	
+inactive	boolean	
+veteran	boolean	
+hotStreak	boolean	
+rank	string	
+leaguePoints	int	
+losses	int	Losing team on Summoners Rift.
+puuid	string	Player's encrypted puuid.
+MiniSeriesDTO
+Name	Data Type	Description
+losses	int	
+progress	string	
+target	int	
+wins	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+queue
+required
+
+string	
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+
+
+ ---
+
+lol-rso-match-v1Collapse OperationsExpand Operations
+GET /lol/rso-match/v1/matches/idsGet a list of match ids by player access token - Includes custom matches
+Jump to Inputs
+Response Classes
+Return value: List[string]
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	
+Query Parameters
+Name	Value	Data Type	Description
+count
+optional
+20
+int	Defaults to 20. Valid values: 0 to 100. Number of match ids to return.
+start
+optional
+0
+int	Defaults to 0. Start index.
+type
+optional
+
+string	Filter the list of match ids by the type of match. This filter is mutually inclusive of the queue filter meaning any match ids returned must match both the queue and type filters.
+queue
+optional
+int	Filter the list of match ids by a specific queue id. This filter is mutually inclusive of the type filter meaning any match ids returned must match both the queue and type filters.
+endTime
+optional
+long	Epoch timestamp in seconds.
+startTime
+optional
+long	Epoch timestamp in seconds. The matchlist started storing timestamps on June 16th, 2021. Any matches played before June 16th, 2021 won't be included in the results if the startTime filter is set.
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+GET /lol/rso-match/v1/matches/{matchId}Get a match by match id
+Jump to Inputs
+Response Classes
+Return value: MatchDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	
+Path Parameters
+Name	Value	Data Type	Description
+matchId
+required
+string	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+GET /lol/rso-match/v1/matches/{matchId}/timelineGet a match timeline by match id
+Jump to Inputs
+Response Classes
+Return value: TimelineDto
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	
+Path Parameters
+Name	Value	Data Type	Description
+matchId
+required
+String	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+
+
+
+---
+
+
+lol-status-v4Collapse OperationsExpand Operations
+GET /lol/status/v4/platform-dataGet League of Legends status for the given platform.
+Jump to Inputs
+Response Classes
+Return value: PlatformDataDto
+PlatformDataDto
+Name	Data Type	Description
+id	string	
+name	string	
+locales	List[string]	
+maintenances	List[StatusDto]	
+incidents	List[StatusDto]	
+StatusDto
+Name	Data Type	Description
+id	int	
+maintenance_status	string	(Legal values: scheduled, in_progress, complete)
+incident_severity	string	(Legal values: info, warning, critical)
+titles	List[ContentDto]	
+updates	List[UpdateDto]	
+created_at	string	
+archive_at	string	
+updated_at	string	
+platforms	List[string]	(Legal values: windows, macos, android, ios, ps4, xbone, switch)
+ContentDto
+Name	Data Type	Description
+locale	string	
+content	string	
+UpdateDto
+Name	Data Type	Description
+id	int	
+author	string	
+publish	boolean	
+publish_locations	List[string]	(Legal values: riotclient, riotstatus, game)
+translations	List[ContentDto]	
+created_at	string	
+updated_at	string	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+
+---
+
+
+The AMERICAS routing value serves the AMERICAS shard. The EUROPE routing value serves the EUROPE shard. The SEA routing value serves the APAC shard (previously was ASIA and SEA).
+lor-deck-v1Collapse OperationsExpand Operations
+GET /lor/deck/v1/decks/meGet a list of the calling user's decks.
+Jump to Inputs
+Response Classes
+Return value: List[DeckDto]
+DeckDto
+Name	Data Type	Description
+id	string	
+name	string	
+code	string	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+String	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+POST /lor/deck/v1/decks/meCreate a new deck for the calling user.
+Jump to Inputs
+Response Classes
+Return value: String
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+String	
+Body Parameters
+Name	Value	Data Type	Description
+deck
+required
+NewDeckDto
+{
+  "code": "",
+  "name": ""
+}
+NewDeckDto
+Name	Data Type	Description
+name	string	
+code	string	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+
+
+
+0-----
+
+
+The AMERICAS routing value serves the AMERICAS shard. The EUROPE routing value serves the EUROPE shard. The SEA routing value serves the APAC shard (previously was ASIA and SEA).
+lor-inventory-v1Collapse OperationsExpand Operations
+GET /lor/inventory/v1/cards/meReturn a list of cards owned by the calling user.
+Jump to Inputs
+Response Classes
+Return value: List[CardDto]
+CardDto
+Name	Data Type	Description
+code	string	
+count	string	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+String	
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+
+
+----
+
+
+The AMERICAS routing value serves the AMERICAS shard. The EUROPE routing value serves the EUROPE shard. The SEA routing value serves the APAC shard (previously was ASIA and SEA).
+lor-match-v1Collapse OperationsExpand Operations
+GET /lor/match/v1/matches/by-puuid/{puuid}/idsGet a list of match ids by PUUID
+Jump to Inputs
+Response Classes
+Return value: List[string]
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+puuid
+optional
+String	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+GET /lor/match/v1/matches/{matchId}Get match by id
+Jump to Inputs
+Response Classes
+Return value: MatchDto
+MatchDto
+Name	Data Type	Description
+metadata	MetadataDto	Match metadata.
+info	InfoDto	Match info.
+MetadataDto
+Name	Data Type	Description
+data_version	string	Match data version.
+match_id	string	Match id.
+participants	List[string]	A list of participant PUUIDs.
+InfoDto
+Name	Data Type	Description
+game_mode	string	(Legal values: Constructed, Expeditions, Tutorial)
+game_type	string	(Legal values: Ranked, Normal, AI, Tutorial, VanillaTrial, Singleton, StandardGauntlet)
+game_start_time_utc	string	
+game_version	string	
+game_format	string	(Legal values: standard, eternal)
+players	List[PlayerDto]	
+total_turn_count	int	Total turns taken by both players.
+PlayerDto
+Name	Data Type	Description
+puuid	string	
+deck_id	string	
+deck_code	string	Code for the deck played. Refer to LOR documentation for details on deck codes.
+factions	List[string]	
+game_outcome	string	
+order_of_play	int	The order in which the players took turns.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+matchId
+required
+String	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+----
+
+The AMERICAS routing value serves the AMERICAS shard. The EUROPE routing value serves the EUROPE shard. The SEA routing value serves the APAC shard (previously was ASIA and SEA).
+lor-ranked-v1Collapse OperationsExpand Operations
+GET /lor/ranked/v1/leaderboardsGet the players in Master tier.
+The leaderboard is updated once an hour.
+Jump to Inputs
+Response Classes
+Return value: LeaderboardDto
+LeaderboardDto
+Name	Data Type	Description
+players	List[PlayerDto]	A list of players in Master tier.
+PlayerDto
+Name	Data Type	Description
+name	string	
+rank	int	
+lp	int	League points.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+---
+
+The AMERICAS routing value serves the AMERICAS shard. The EUROPE routing value serves the EUROPE shard. The SEA routing value serves the APAC shard (previously was ASIA and SEA).
+lor-status-v1Collapse OperationsExpand Operations
+GET /lor/status/v1/platform-dataGet Legends of Runeterra status for the given platform.
+Jump to Inputs
+Response Classes
+Return value: PlatformDataDto
+PlatformDataDto
+Name	Data Type	Description
+id	string	
+name	string	
+locales	List[string]	
+maintenances	List[StatusDto]	
+incidents	List[StatusDto]	
+StatusDto
+Name	Data Type	Description
+id	int	
+maintenance_status	string	(Legal values: scheduled, in_progress, complete)
+incident_severity	string	(Legal values: info, warning, critical)
+titles	List[ContentDto]	
+updates	List[UpdateDto]	
+created_at	string	
+archive_at	string	
+updated_at	string	
+platforms	List[string]	(Legal values: windows, macos, android, ios, ps4, xbone, switch)
+ContentDto
+Name	Data Type	Description
+locale	string	
+content	string	
+UpdateDto
+Name	Data Type	Description
+id	int	
+author	string	
+publish	boolean	
+publish_locations	List[string]	(Legal values: riotclient, riotstatus, game)
+translations	List[ContentDto]	
+created_at	string	
+updated_at	string	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+ 
+© 2021 Riot Games, Inc. All rights reserved. League of Legends and Riot Games are trademarks, service marks, and registered trademarks of Riot Games, Inc.
+
+
+
+----
+
+
+The AMERICAS routing value serves NA, BR, LAN and LAS. The ASIA routing value serves KR and JP. The EUROPE routing value serves EUNE, EUW, ME1, TR and RU. The SEA routing value serves OCE, SG2, TW2 and VN2.
+
+match-v5Collapse OperationsExpand Operations
+GET /lol/match/v5/matches/by-puuid/{puuid}/idsGet a list of match ids by puuid
+GET /lol/match/v5/matches/by-puuid/{puuid}/replaysGet player replays
+GET /lol/match/v5/matches/{matchId}Get a match by match id
+GET /lol/match/v5/matches/{matchId}/timelineGet a match timeline by match id
+Jump to Inputs
+Response Classes
+Return value: TimelineDto
+TimelineDto
+Name	Data Type	Description
+metadata	MetadataTimeLineDto	Match metadata.
+info	InfoTimeLineDto	Match info.
+MetadataTimeLineDto
+Name	Data Type	Description
+dataVersion	string	Match data version.
+matchId	string	Match id.
+participants	List[string]	A list of participant PUUIDs.
+InfoTimeLineDto
+Name	Data Type	Description
+endOfGameResult	string	Refer to indicate if the game ended in termination.
+frameInterval	long	
+gameId	long	
+participants	List[ParticipantTimeLineDto]	
+frames	List[FramesTimeLineDto]	
+ParticipantTimeLineDto
+Name	Data Type	Description
+participantId	int	
+puuid	string	
+FramesTimeLineDto
+Name	Data Type	Description
+events	List[EventsTimeLineDto]	
+participantFrames	ParticipantFramesDto	
+timestamp	int	
+EventsTimeLineDto
+Name	Data Type	Description
+timestamp	long	
+realTimestamp	long	
+type	string	
+ParticipantFramesDto
+Name	Data Type	Description
+1-9	ParticipantFrameDto	Key value mapping for each participant
+ParticipantFrameDto
+Name	Data Type	Description
+championStats	ChampionStatsDto	
+currentGold	int	
+damageStats	DamageStatsDto	
+goldPerSecond	int	
+jungleMinionsKilled	int	
+level	int	
+minionsKilled	int	
+participantId	int	
+position	PositionDto	
+timeEnemySpentControlled	int	
+totalGold	int	
+xp	int	
+ChampionStatsDto
+Name	Data Type	Description
+abilityHaste	int	
+abilityPower	int	
+armor	int	
+armorPen	int	
+armorPenPercent	int	
+attackDamage	int	
+attackSpeed	int	
+bonusArmorPenPercent	int	
+bonusMagicPenPercent	int	
+ccReduction	int	
+cooldownReduction	int	
+health	int	
+healthMax	int	
+healthRegen	int	
+lifesteal	int	
+magicPen	int	
+magicPenPercent	int	
+magicResist	int	
+movementSpeed	int	
+omnivamp	int	
+physicalVamp	int	
+power	int	
+powerMax	int	
+powerRegen	int	
+spellVamp	int	
+DamageStatsDto
+Name	Data Type	Description
+magicDamageDone	int	
+magicDamageDoneToChampions	int	
+magicDamageTaken	int	
+physicalDamageDone	int	
+physicalDamageDoneToChampions	int	
+physicalDamageTaken	int	
+totalDamageDone	int	
+totalDamageDoneToChampions	int	
+totalDamageTaken	int	
+trueDamageDone	int	
+trueDamageDoneToChampions	int	
+trueDamageTaken	int	
+PositionDto
+Name	Data Type	Description
+x	int	
+y	int	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+matchId
+required
+String	
+Select Region to Execute Against
+
+AMERICAS
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+
+----
+
+riftbound-content-v1Collapse OperationsExpand Operations
+GET /riftbound/content/v1/contentsGet riftbound content
+Jump to Inputs
+Response Classes
+Return value: RiftboundContentDTO
+RiftboundContentDTO
+Name	Data Type	Description
+game	string	Game Name
+version	string	Content version
+lastUpdated	string	ISO Timestamp of content last update
+sets	List[SetDTO]	
+SetDTO
+Name	Data Type	Description
+id	string	Set ID
+name	string	Set Name
+cards	List[CardDTO]	
+CardDTO
+Name	Data Type	Description
+id	string	Card ID
+collectorNumber	long	
+set	string	
+name	string	Card Name
+description	string	
+type	string	Card Type
+rarity	string	
+faction	string	
+stats	CardStatsDTO	
+keywords	List[string]	
+art	CardArtDTO	
+flavorText	string	
+tags	List[string]	
+CardStatsDTO
+Name	Data Type	Description
+energy	long	
+might	long	
+cost	long	
+power	long	
+CardArtDTO
+Name	Data Type	Description
+thumbnailURL	string	
+fullURL	string	
+artist	string	
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Query Parameters
+Name	Value	Data Type	Description
+locale
+optional
+en
+string	Defaults to en. Optional. Specifies the language and regional settings for the response. Use a locale code. During beta only en available.
+Select Region to Execute Against
+
+AMERICAS
+Include API key (?)
+Query Param Header Param Not required
+Cannot execute. This API endpoint is not available in your policy
+
+
+
+
+----
+
+spectator-v5Collapse OperationsExpand Operations
+GET /lol/spectator/v5/active-games/by-summoner/{encryptedPUUID}Get current game information for the given puuid.
+Jump to Inputs
+Response Classes
+Return value: CurrentGameInfo
+CurrentGameInfo
+Name	Data Type	Description
+gameId	long	The ID of the game
+gameType	string	The game type
+gameStartTime	long	The game start time represented in epoch milliseconds
+mapId	long	The ID of the map
+gameLength	long	The amount of time in seconds that has passed since the game started
+platformId	string	The ID of the platform on which the game is being played
+gameMode	string	The game mode
+bannedChampions	List[BannedChampion]	Banned champion information
+gameQueueConfigId	long	The queue type (queue types are documented on the Game Constants page)
+observers	Observer	The observer information
+participants	List[CurrentGameParticipant]	The participant information
+BannedChampion
+Name	Data Type	Description
+pickTurn	int	The turn during which the champion was banned
+championId	long	The ID of the banned champion
+teamId	long	The ID of the team that banned the champion
+Observer
+Name	Data Type	Description
+encryptionKey	string	Key used to decrypt the spectator grid game data for playback
+CurrentGameParticipant
+Name	Data Type	Description
+championId	long	The ID of the champion played by this participant
+perks	Perks	Perks/Runes Reforged Information
+profileIconId	long	The ID of the profile icon used by this participant
+bot	boolean	Flag indicating whether or not this participant is a bot
+teamId	long	The team ID of this participant, indicating the participant's team
+puuid	string	The encrypted puuid of this participant. null when the player is anonym.
+spell1Id	long	The ID of the first summoner spell used by this participant
+spell2Id	long	The ID of the second summoner spell used by this participant
+gameCustomizationObjects	List[GameCustomizationObject]	List of Game Customizations
+Perks
+Name	Data Type	Description
+perkIds	List[long]	IDs of the perks/runes assigned.
+perkStyle	long	Primary runes path
+perkSubStyle	long	Secondary runes path
+GameCustomizationObject
+Name	Data Type	Description
+category	string	Category identifier for Game Customization
+content	string	Game Customization content
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+string	The puuid of the summoner.
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+
+----
+
+
+summoner-v4Collapse OperationsExpand Operations
+GET /lol/summoner/v4/summoners/by-puuid/{encryptedPUUID}Get a summoner by PUUID.
+Jump to Inputs
+Response Classes
+Return value: SummonerDTO
+SummonerDTO - represents a summoner
+Name	Data Type	Description
+profileIconId	int	ID of the summoner icon associated with the summoner.
+revisionDate	long	Date summoner was last modified specified as epoch milliseconds. The following events will update this timestamp: profile icon change, playing the tutorial or advanced tutorial, finishing a game, summoner name change.
+puuid	string	Encrypted PUUID. Exact length of 78 characters.
+summonerLevel	long	Summoner level associated with the summoner.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Path Parameters
+Name	Value	Data Type	Description
+encryptedPUUID
+required
+ybZcb4JqhP8y70LGzORgAfh5zikqdO2wGEf0mM1Z_21mby5xnWe0kA5C4rZzGxN5oBS2hMwXVWJhTQ
+string	Summoner ID
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+ssafy-draft-go
+Include API key (?)
+Query Param Header Param Not required
+ 
+Request URL
+https://kr.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/ybZcb4JqhP8y70LGzORgAfh5zikqdO2wGEf0mM1Z_21mby5xnWe0kA5C4rZzGxN5oBS2hMwXVWJhTQ?api_key=RGAPI-4e5e1173-0b0d-4143-b4fd-a7df78061011
+Request Headers
+{
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Accept-Language": "ko,en-US;q=0.9,en;q=0.8",
+    "Accept-Charset": "application/x-www-form-urlencoded; charset=UTF-8",
+    "Origin": "https://developer.riotgames.com"
+}
+Response Code
+200
+Response Headers
+{
+    "Date": "Mon, 12 Jan 2026 13:04:00 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Headers": "User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+    "Access-Control-Allow-Methods": "GET, PUT, DELETE, POST, OPTIONS",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+    "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+    "set-cookie": "__cf_bm=rxnLxSHdXDxfDPDBoO8PoUN1QT.4Sm3Qh9yAMWy1C18-1768223040.6593435-1.0.1.1-CWz7CW1YGaiwUcsPHS7TAeRApxifG6HnF94xqVSau2XwDXSSZde2fkxo02LZBsvkQgs.MfqRrEsomE_UzlPcZUGxPzpSbqYRqD29OQgRyEf1wKmTpLBvyWexa5ZIr64V; HttpOnly; Secure; Path=/; Domain=api.riotgames.com; Expires=Mon, 12 Jan 2026 13:34:00 GMT",
+    "Content-Encoding": "gzip",
+    "Expires": "0",
+    "Pragma": "no-cache",
+    "Vary": "Access-Control-Request-Headers, accept-encoding",
+    "X-App-Rate-Limit": "100:120,20:1",
+    "X-App-Rate-Limit-Count": "1:120,1:1",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Method-Rate-Limit": "2000:60",
+    "X-Method-Rate-Limit-Count": "1:60",
+    "X-Xss-Protection": "0",
+    "cf-cache-status": "DYNAMIC",
+    "Server": "cloudflare",
+    "CF-RAY": "9bccdb741b315d68-PDX"
+}
+Response Body
+{
+    "puuid": "ybZcb4JqhP8y70LGzORgAfh5zikqdO2wGEf0mM1Z_21mby5xnWe0kA5C4rZzGxN5oBS2hMwXVWJhTQ",
+    "profileIconId": 3837,
+    "revisionDate": 1720759397000,
+    "summonerLevel": 49
+}
+GET /lol/summoner/v4/summoners/meGet a summoner by access token.
+Jump to Inputs
+Response Classes
+Return value: SummonerDTO
+SummonerDTO - represents a summoner
+Name	Data Type	Description
+profileIconId	int	ID of the summoner icon associated with the summoner.
+revisionDate	long	Date summoner was last modified specified as epoch milliseconds. The following events will update this timestamp: profile icon change, playing the tutorial or advanced tutorial, finishing a game, summoner name change.
+puuid	string	Encrypted PUUID. Exact length of 78 characters.
+summonerLevel	long	Summoner level associated with the summoner.
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Header Parameters
+Name	Value	Data Type	Description
+Authorization
+required
+string	Bearer token
+Select Region to Execute Against
+
+KR
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+
+----
+
+
+tournament-stub-v5Collapse OperationsExpand Operations
+POST /lol/tournament-stub/v5/codesCreate a tournament code for the given tournament - Stub method
+GET /lol/tournament-stub/v5/codes/{tournamentCode}Returns the tournament code DTO associated with a tournament code string - Stub Method
+GET /lol/tournament-stub/v5/lobby-events/by-code/{tournamentCode}Gets a list of lobby events by tournament code - Stub method
+POST /lol/tournament-stub/v5/providersCreates a tournament provider and returns its ID - Stub method
+POST /lol/tournament-stub/v5/tournamentsCreates a tournament and returns its ID - Stub method
+Jump to Inputs
+Response Classes
+Return value: int
+Response Errors
+HTTP Status Code	Reason
+400	Bad request
+401	Unauthorized
+403	Forbidden
+404	Data not found
+405	Method not allowed
+415	Unsupported media type
+429	Rate limit exceeded
+500	Internal server error
+502	Bad gateway
+503	Service unavailable
+504	Gateway timeout
+Body Parameters
+Name	Value	Data Type	Description
+TournamentRegistrationParametersV5
+required
+TournamentRegistrationParametersV5
+{
+  "name": "",
+  "providerId": 0
+}
+The tournament definition.
+TournamentRegistrationParametersV5
+Name	Data Type	Description
+providerId	int	The provider ID to specify the regional registered provider data to associate this tournament.
+name	string	The optional name of the tournament.
+Select App to Execute Against
+
+Development API Key
+Include API key (?)
+Query Param Header Param Not required
+
+
+
+----
+
+
+tournament-v5Collapse OperationsExpand Operations
+POST /lol/tournament/v5/codesCreate a tournament code for the given tournament.
+GET /lol/tournament/v5/codes/{tournamentCode}Returns the tournament code DTO associated with a tournament code string.
+PUT /lol/tournament/v5/codes/{tournamentCode}Update the pick type, map, spectator type, or allowed puuids for a code.
+GET /lol/tournament/v5/games/by-code/{tournamentCode}Get games details
+GET /lol/tournament/v5/lobby-events/by-code/{tournamentCode}Gets a list of lobby events by tournament code.
+POST /lol/tournament/v5/providersCreates a tournament provider and returns its ID.
+POST /lol/tournament/v5/tournamentsCreates a tournament and returns its ID.
+© 2021 Riot Games, Inc. All rights reserved. League of Legends and Riot Games are trademarks, service marks, and registered trademarks of Riot Games, Inc.
+
+
+----
+

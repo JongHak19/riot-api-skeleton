@@ -76,6 +76,15 @@
             </div>
         </div>
 
+        <div class="section rank-info" style="background: #e8f4fe;">
+            <h3>Recent Performance (Last 10 Games)</h3>
+            <p><strong>Win Rate:</strong> <span th:text="${data.matchAnalysis.winRate} + '%'">60%</span>
+                (<span th:text="${data.matchAnalysis.wins}">12</span>W <span
+                    th:text="${data.matchAnalysis.losses}">8</span>L)</p>
+            <p><strong>Main Position:</strong> <span th:text="${data.matchAnalysis.mainPosition}">MIDDLE</span>
+                (<span th:text="${data.matchAnalysis.mainPositionRate} + '%'">75%</span>)</p>
+        </div>
+
         <div class="section">
             <h3>Most Champions</h3>
             <ul class="champ-list">

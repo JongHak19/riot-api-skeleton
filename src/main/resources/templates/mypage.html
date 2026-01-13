@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Page - LoL Auction</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0f0e0b",
+                        "panel-dark": "#1a1812",
+                        "win-blue": "#28344e",
+                        "loss-red": "#59343b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "Noto Sans KR", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header
+        class="h-16 border-b border-[#393528] bg-panel-dark flex items-center justify-between px-6 sticky top-0 z-50">
+        <a th:href="@{/}" class="flex items-center gap-3">
+            <div
+                class="size-8 flex items-center justify-center bg-primary rounded shadow-[0_0_10px_rgba(244,192,37,0.4)]">
+                <span class="material-symbols-outlined text-background-dark font-bold text-lg">gavel</span>
+            </div>
+            <h1 class="text-lg font-black tracking-tight uppercase text-white">LoL <span
+                    class="text-primary">Auction</span></h1>
+        </a>
+
+        <!-- Search Bar (Login Sim) -->
+        <form action="/mypage" method="get"
+            class="hidden md:flex items-center gap-2 bg-[#0f0e0b] border border-[#393528] rounded-full px-3 py-1 focus-within:border-primary/50 transition-colors">
+            <span class="material-symbols-outlined text-slate-500 text-lg">search</span>
+            <input type="text" name="gameName" placeholder="Hide on bush"
+                class="bg-transparent border-none text-xs text-white placeholder-slate-600 focus:ring-0 w-32" />
+            <span class="text-slate-600">#</span>
+            <input type="text" name="tagLine" placeholder="KR1"
+                class="bg-transparent border-none text-xs text-white placeholder-slate-600 focus:ring-0 w-16" />
+        </form>
+
+        <nav class="flex items-center gap-6">
+            <a th:href="@{/lobby}"
+                class="text-xs font-bold text-slate-400 hover:text-white uppercase tracking-wider transition-colors">Lobby</a>
+            <a th:href="@{/mypage}"
+                class="text-xs font-bold text-primary uppercase tracking-wider transition-colors border-b-2 border-primary pb-0.5">My
+                Page</a>
+        </nav>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto w-full p-6 space-y-8" th:if="${data != null}">
+
+        <!-- Profile Header -->
+        <section
+            class="flex flex-col md:flex-row items-center gap-8 bg-panel-dark rounded-2xl p-8 border border-[#393528] relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-12 -mt-12 pointer-events-none">
+            </div>
+
+            <div class="relative">
+                <div class="size-32 rounded-3xl overflow-hidden border-4 border-[#393528] shadow-2xl">
+                    <img th:src="@{'https://ddragon.leagueoflegends.com/cdn/14.2.1/img/profileicon/' + ${data.account.profileIconId} + '.png'}"
+                        class="w-full h-full object-cover">
+                </div>
+                <div
+                    class="absolute -bottom-3 -right-3 bg-primary text-background-dark text-xs font-black px-3 py-1 rounded-full border-4 border-panel-dark">
+                    <span th:text="${data.account.summonerLevel}">350</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-left space-y-2 flex-1">
+                <h2 class="text-4xl font-black text-white leading-none tracking-tight">
+                    <span th:text="${data.account.gameName}">Hide on bush</span>
+                    <span class="text-primary text-xl font-medium" th:text="'#' + ${data.account.tagLine}">#KR1</span>
+                </h2>
+                <div class="flex items-center justify-center md:justify-start gap-4" th:if="${data.soloRank.hasRank}">
+                    <div class="flex items-center gap-2 bg-[#0f0e0b] px-3 py-1.5 rounded-lg border border-[#393528]">
+                        <img th:src="@{'/images/emblems/' + ${data.soloRank.tier} + '.png'}"
+                            class="w-5 h-5 object-contain" onerror="this.style.display='none'">
+                        <span class="text-sm font-bold text-white tracking-widest"
+                            th:text="${data.soloRank.tier} + ' ' + ${data.soloRank.division}">CHALLENGER I</span>
+                    </div>
+                    <span class="text-slate-400 text-sm font-medium"><span class="text-white font-bold"
+                            th:text="${data.soloRank.lp} + ' LP'">1200 LP</span></span>
+                    <span class="text-slate-500 text-xs">|</span>
+                    <span class="text-slate-400 text-xs text-sm"
+                        th:text="${data.soloRank.wins} + 'W ' + ${data.soloRank.losses} + 'L (' + ${data.soloRank.winRate} + '%)'"></span>
+                </div>
+                <div th:unless="${data.soloRank.hasRank}" class="text-slate-500 text-sm italic">Unranked</div>
+            </div>
+
+            <!-- Most Champions (Top 3) -->
+            <div class="flex gap-4">
+                <div th:each="champ : ${data.mostChampions}" class="flex flex-col items-center gap-2 group">
+                    <div
+                        class="size-14 rounded-full overflow-hidden border-2 border-[#393528] group-hover:border-primary transition-colors">
+                        <img th:src="@{'https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/' + ${champ.championName} + '.png'}"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase"
+                        th:text="${champ.championPoints}">120,400</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Match Analysis -->
+            <div class="space-y-6">
+                <div class="bg-panel-dark rounded-xl border border-[#393528] p-6">
+                    <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4">Recent Performance</h3>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="text-center">
+                            <span class="block text-3xl font-black text-white"
+                                th:text="${data.matchAnalysis.winRate} + '%'">60%</span>
+                            <span class="text-[10px] text-slate-500 uppercase font-bold">Win Rate (Last 20)</span>
+                        </div>
+                        <div class="h-8 w-px bg-[#393528]"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-black text-primary"
+                                th:text="${data.matchAnalysis.mainPosition}">MID</span>
+                            <span class="text-[10px] text-slate-500 uppercase font-bold">Main Role</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-[#0f0e0b] rounded-full h-2 overflow-hidden flex">
+                        <div class="bg-primary h-full" th:style="'width: ' + ${data.matchAnalysis.winRate} + '%'"></div>
+                        <div class="bg-red-500 h-full flex-1"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-2 font-bold">
+                        <span th:text="${data.matchAnalysis.wins} + ' Wins'">12 Wins</span>
+                        <span th:text="${data.matchAnalysis.losses} + ' Losses'">8 Losses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Match History List -->
+            <div class="lg:col-span-2 space-y-4">
+                <h3
+                    class="text-xs font-black text-slate-500 uppercase tracking-widest mb-2 flex items-center justify-between">
+                    <span>Recent Matches</span>
+                    <span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px]">Ranked Solo</span>
+                </h3>
+
+                <div th:each="match : ${data.matchHistory}"
+                    class="group rounded-lg border p-3 flex md:items-center gap-4 transition-all hover:translate-x-1"
+                    th:classappend="${match.win} ? 'bg-win-blue/20 border-blue-500/30 hover:bg-win-blue/30' : 'bg-loss-red/20 border-red-500/30 hover:bg-loss-red/30'">
+
+                    <!-- Result & Time -->
+                    <div class="flex flex-col w-16 shrink-0">
+                        <span class="text-xs font-black uppercase"
+                            th:classappend="${match.win} ? 'text-blue-400' : 'text-red-400'"
+                            th:text="${match.win} ? 'VICTORY' : 'DEFEAT'">VICTORY</span>
+                        <span class="text-[10px] text-slate-400 font-medium" th:text="${match.gameMode}">Classic</span>
+                        <span class="text-[10px] text-slate-500 mt-1">2 days ago</span>
+                    </div>
+
+                    <!-- Champion -->
+                    <div class="relative shrink-0">
+                        <div class="size-12 rounded-lg overflow-hidden border border-white/10">
+                            <img th:src="@{'https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/' + ${match.championName} + '.png'}"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div
+                            class="absolute -bottom-1 -right-1 bg-[#0f0e0b] text-white text-[10px] font-bold size-5 flex items-center justify-center rounded border border-white/20">
+                            18</div>
+                    </div>
+
+                    <!-- KDA -->
+                    <div class="flex flex-col shrink-0 w-24">
+                        <span class="text-sm font-black text-white tracking-wide">
+                            <span th:text="${match.kills}">12</span> /
+                            <span class="text-red-400" th:text="${match.deaths}">5</span> /
+                            <span th:text="${match.assists}">8</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-medium"
+                            th:text="'KDA ' + ${#numbers.formatDecimal((match.kills + match.assists) * 1.0 / (match.deaths == 0 ? 1 : match.deaths), 1, 2)}">3.50:1</span>
+                    </div>
+
+                    <!-- Main Stats (CS, Items - Simplified for demo) -->
+                    <!-- Spacing -->
+                    <div class="flex-1"></div>
+
+                    <!-- Arrow -->
+                    <span
+                        class="material-symbols-outlined text-white/20 group-hover:text-white/50 transition-colors">chevron_right</span>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${#lists.isEmpty(data.matchHistory)}"
+                    class="text-center py-10 bg-panel-dark rounded-xl border border-[#393528] border-dashed">
+                    <span class="material-symbols-outlined text-4xl text-[#393528] mb-2">history_toggle_off</span>
+                    <p class="text-slate-500 text-sm font-bold">No recent matches found.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Error State -->
+    <main class="flex-1 flex items-center justify-center" th:if="${data == null}">
+        <div class="text-center">
+            <h2 class="text-2xl font-bold text-white mb-2">Player Not Found</h2>
+            <p class="text-slate-400 mb-6">Could not find the summoner. Please check the Game Name and Tag Line.</p>
+            <a href="/" class="text-primary hover:underline">Go back to Home</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Auction - League Auction Draft</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0f0e0b",
+                        "panel-dark": "#1a1812",
+                        "hextech-blue": "#0ac8b9",
+                        "hextech-magic": "#c89b3c",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "Noto Sans KR", "sans-serif"]
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    backgroundImage: {
+                        'hextech-gradient': 'linear-gradient(135deg, #2a261a 0%, #1a1812 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #393528; border-radius: 10px; }
+        
+        .timer-progress {
+            background: conic-gradient(#f4c025 var(--progress), transparent 0deg);
+        }
+        
+        .card-glow {
+            box-shadow: 0 0 20px rgba(244, 192, 37, 0.1);
+        }
+        
+        .bid-button-shadow {
+            box-shadow: 0 4px 0 #b38b1b, 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .bid-button-shadow:active {
+            box-shadow: 0 0 0 #b38b1b, inset 0 4px 10px rgba(0,0,0,0.4);
+            transform: translateY(4px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col overflow-hidden">
+
+    <header class="h-16 border-b border-[#393528] bg-panel-dark flex items-center justify-between px-6 z-20 relative">
+        <div class="flex items-center gap-4">
+            <a th:href="@{/lobby}"
+                class="size-8 flex items-center justify-center bg-[#2a261a] rounded text-[#bab29c] hover:text-white hover:bg-[#393528] transition-colors">
+                <span class="material-symbols-outlined text-lg">arrow_back</span>
+            </a>
+            <h1 class="text-lg font-black tracking-tight flex items-center gap-3">
+                <span
+                    class="bg-primary text-background-dark px-2 py-0.5 rounded textxs font-bold uppercase tracking-widest">Live
+                    Auction</span>
+                [2024 KR] 인비테이셔널 토너먼트
+            </h1>
+        </div>
+
+        <div class="flex items-center gap-8">
+            <div class="flex flex-col items-end">
+                <span class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">Current Round</span>
+                <span class="text-white text-lg font-black font-display tracking-tight">Round 1 <span
+                        class="text-[#bab29c] text-sm font-medium">/ 5</span></span>
+            </div>
+            <div class="h-8 w-px bg-[#393528]"></div>
+            <div class="flex items-center gap-3">
+                <div
+                    class="size-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-xl">person</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[#bab29c] text-[10px] uppercase font-bold">My Balance</span>
+                    <span class="text-primary text-lg font-black font-display tracking-tight">1,000 <span
+                            class="text-xs text-[#bab29c] font-medium">Points</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex relative">
+        <!-- Left Panel: Captains & Status -->
+        <aside class="w-[320px] bg-[#13110d] border-r border-[#393528] flex flex-col z-10">
+            <div class="p-4 border-b border-[#393528]">
+                <h2 class="text-[#bab29c] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">groups</span> Captains Status
+                </h2>
+                <div class="space-y-3">
+                    <div
+                        class="bg-[#2a261a] border border-[#393528] rounded-lg p-3 flex justify-between items-center group hover:border-primary/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="size-8 rounded bg-cover border border-[#393528]"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9VTqG__H7PjselXqcCcHSnCMLWWaDwC3WjQEZZuStHuZt-PGN2MSnvBwJwjEp51ArtyrV_IBUHcoU3olIAj-ZUdoAHv_X4vrwrqSPYR7wZds0CR21RFcyv2VRw3jkb0I2QU24nC2e0hrkGcwhzcKpeLP5NRcd-AZzF7I1wcng1-y3y4IfXszbglFlxALI_6GpwMJ98bUZKClqpz12aWurUHLDlPVQFUInYy_Y2KqXq5H2fzn7E4fjcv41qY_Yipkl2W9ucZ2vmKw");'>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-white text-sm font-bold leading-none">Hide on bush</span>
+                                <span class="text-[#bab29c] text-[10px] mt-1 font-mono">1/5 Players</span>
+                            </div>
+                        </div>
+                        <span class="text-primary font-bold text-sm">850 P</span>
+                    </div>
+                    <div
+                        class="bg-primary/10 border border-primary/50  rounded-lg p-3 flex justify-between items-center relative overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                        <div class="flex items-center gap-3">
+                            <div class="size-8 rounded bg-cover border border-primary/50"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0cu_YY1Atw5eNWjhnohnz325B9NNIeZTiYNfmiF8PlfT9zVKrr46kjBLvD5_5yyMmBvKsTd3QFuau1ajWROQG_17ekJFkimdIPs4D3FbFUsjiTdACAaPR0E9cu5T-ezFirfbps8btJ87vqIOhEyy9zdJURdoMVZ6JdA1p6CiMr_WAtHuk9IS6bS3wMuNQ4OgLp2Rv2-X2OrV-2ng8cG7J9b-aFUeBsf2vBQyvB8sPPKMeeMM6BeDvNZbFaQtiVwu49SF7aJ3WgsM");'>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-white text-sm font-bold leading-none">Canyon Fan</span>
+                                <span class="text-primary/80 text-[10px] mt-1 font-mono font-bold uppercase">Highest
+                                    Bidder</span>
+                            </div>
+                        </div>
+                        <span class="text-primary font-bold text-sm">340 P</span>
+                    </div>
+                    <div
+                        class="bg-[#2a261a] border border-[#393528] rounded-lg p-3 flex justify-between items-center group hover:border-primary/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="size-8 rounded bg-cover border border-[#393528]"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEY4wgUqHhQjYvDyXmTQ_0pr8amKOv2Ia7oZ34gJD3-oLS2foWfneNu1KWrmxQXqg5VGiZCXJkaM_sLlIYz_lkSS65XJ8TauZQdets_O717S2Ep6l4XHM_N0vaP_mbfvz1r3RzLXLf-BEBoyoASiQ66f6cElVZnGil0w2eNgfImeLBIlq0otN7JQ2ZZ6Mh8XuclcHMs_TtewJS7VeNjiE2KP-mKcS5kr5-IVf0a2T8EfjqIgEMB4yGtmdbHaZ_FX4BPugdZ1mtcgw");'>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-white text-sm font-bold leading-none">Ruler of Bot</span>
+                                <span class="text-[#bab29c] text-[10px] mt-1 font-mono">0/5 Players</span>
+                            </div>
+                        </div>
+                        <span class="text-primary font-bold text-sm">1,000 P</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto custom-scrollbar">
+                <h2 class="text-[#bab29c] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">history</span> Bid History
+                </h2>
+                <div class="space-y-3 relative">
+                    <div class="absolute left-3 top-2 bottom-2 w-px bg-[#393528]"></div>
+
+                    <div class="relative pl-8">
+                        <div
+                            class="absolute left-[9px] top-1.5 size-2.5 rounded-full bg-primary border-2 border-[#13110d] z-10">
+                        </div>
+                        <p class="text-white text-xs font-bold"><span class="text-primary">Canyon Fan</span> bids <span
+                                class="text-primary">150 P</span></p>
+                        <p class="text-[#bab29c] text-[10px] mt-0.5">10:42:15 AM</p>
+                    </div>
+                    <div class="relative pl-8 opacity-60">
+                        <div
+                            class="absolute left-[11px] top-1.5 size-1.5 rounded-full bg-[#bab29c] border border-[#13110d] z-10">
+                        </div>
+                        <p class="text-white text-xs font-bold"><span class="text-[#bab29c]">Hide on bush</span> bids
+                            <span class="text-white">120 P</span></p>
+                        <p class="text-[#bab29c] text-[10px] mt-0.5">10:42:10 AM</p>
+                    </div>
+                    <div class="relative pl-8 opacity-40">
+                        <div
+                            class="absolute left-[11px] top-1.5 size-1.5 rounded-full bg-[#bab29c] border border-[#13110d] z-10">
+                        </div>
+                        <p class="text-white text-xs font-bold"><span class="text-[#bab29c]">Canyon Fan</span> bids
+                            <span class="text-white">100 P</span></p>
+                        <p class="text-[#bab29c] text-[10px] mt-0.5">10:42:05 AM</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Stage: Current Player -->
+        <section
+            class="flex-1 flex flex-col items-center justify-center relative bg-[url('https://lk.riotgames.com/assets/img/backgrounds/bg-summoners-rift.jpg')] bg-cover bg-center">
+            <div class="absolute inset-0 bg-[#0f0e0b]/90 backdrop-blur-sm"></div>
+
+            <div class="relative z-10 w-full max-w-4xl px-8 flex flex-col items-center">
+
+                <!-- Timer & Status -->
+                <div class="mb-8 flex flex-col items-center">
+                    <div class="relative size-24 mb-4 flex items-center justify-center">
+                        <svg class="size-full rotate-[-90deg]" viewBox="0 0 100 100">
+                            <circle class="text-[#2a261a]" cx="50" cy="50" fill="transparent" r="45"
+                                stroke="currentColor" stroke-width="6" />
+                            <circle class="text-primary" cx="50" cy="50" fill="transparent" r="45" stroke="currentColor"
+                                stroke-dasharray="283" stroke-dashoffset="50" stroke-linecap="round" stroke-width="6" />
+                        </svg>
+                        <span class="absolute text-3xl font-black text-white font-mono">15</span>
+                    </div>
+                    <p class="text-primary font-bold uppercase tracking-[0.3em] animate-pulse">Bidding in progress</p>
+                </div>
+
+                <!-- Player Card -->
+                <div
+                    class="w-full bg-panel-dark border border-[#393528] rounded-2xl overflow-hidden shadow-2xl relative group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000">
+                    </div>
+
+                    <div class="flex flex-col md:flex-row">
+                        <!-- Player Image -->
+                        <div class="w-full md:w-1/3 aspect-[4/5] bg-cover bg-center relative"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1nx6CbOZnyOg1jrVKl8Zf3nvz936JeFtZLYWB894nUGHbQg1dJjygGIs3RieEzF3hpmKt_yuB7pXO-RxbjSfIR5Df-8l2l24Rn7zXyU4QUGyxudRgti2baffXa53TjYhMXqlIR36tcmnWFq9nCniv3I9CN8A3_OaCvKVXCNs6jNkrZyakRG4FNLDJd-lGW7gQgEJPeH01SWLx-TlFXbu3kZ9C3paB7D1yvGeySLl7BO9ofeVO9CaX8kr4idS85oEIUygTWY2ZYQM");'>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-panel-dark to-transparent md:bg-gradient-to-r">
+                            </div>
+                            <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6">
+                                <span
+                                    class="bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider shadow-lg">Diamond
+                                    I</span>
+                            </div>
+                        </div>
+
+                        <!-- Player Details -->
+                        <div class="flex-1 p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h2 class="text-3xl font-black text-white italic">Diamond Player 01</h2>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="material-symbols-outlined text-[#bab29c] text-sm">sports_esports</span>
+                                            <span class="text-[#bab29c] text-sm font-medium">Top Laner</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[#bab29c] text-xs font-bold uppercase tracking-wider mb-1">
+                                            Current Highest Bid</p>
+                                        <p class="text-5xl font-black text-primary font-display tracking-tighter">150
+                                            <span class="text-xl text-[#bab29c]">P</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-4 mt-8">
+                                    <div class="bg-[#2a261a] border border-[#393528] rounded-lg p-3 text-center">
+                                        <p class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">Win
+                                            Rate</p>
+                                        <p class="text-white text-xl font-black mt-1">54.2%</p>
+                                    </div>
+                                    <div class="bg-[#2a261a] border border-[#393528] rounded-lg p-3 text-center">
+                                        <p class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">KDA</p>
+                                        <p class="text-white text-xl font-black mt-1">3.45</p>
+                                    </div>
+                                    <div class="bg-[#2a261a] border border-[#393528] rounded-lg p-3 text-center">
+                                        <p class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider">Matches
+                                        </p>
+                                        <p class="text-white text-xl font-black mt-1">142</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6">
+                                    <p class="text-[#bab29c] text-xs font-bold uppercase tracking-wider mb-3">Most
+                                        Played Champions</p>
+                                    <div class="flex gap-2">
+                                        <div class="size-10 rounded border border-[#393528] bg-cover"
+                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyxWz2iYAwoY1TONczJN_w6yI_nCFtk8zT06bJvFDKuSfqHJexy4jRbsQUGqy7G5VJBgB_Tcff8OWoUS0-WIAlvalwTqUEgdWvpSeUlEmZ7ef_mj_MVNRmKB6fW-iix2ML9t1Hq5qmgL1SG6FPDMfHU7svsiOG9CTrbPDSSs0mOGdKEqlHS2M4LvDSJ-QtM3G_qQHy9wKlCbf9jLAhrRuAd77ux3CYav_fTDeBAwWHcEV-3MCj_rEDLUEryNhIVdKYCkFunvcIP_4");'>
+                                        </div>
+                                        <div class="size-10 rounded border border-[#393528] bg-cover"
+                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpbK56uoghCGiyrZ5TPFrY-OfI62l-tuBMeFEIf_OHraiTUylxbvV6fMucnRGi7Vf4prdACBkx61s3AkjsuurEOnCjYU1J5WyOm-J89TFqElNfxoSa-JPvfSjbFGqD6NhE5nrk3B0CKEm_Pq2KkpcTbtCSawPmhIRYoUV3CPQE3NnNLkIK3m4HWF_FKabo3FtXvgdAKdpzkKJpUINHXYpwI3JPwPUCHZGZyeDl_3P8CcSNMOr81YL8H5mlpPEJ-JdhSaTrf2MI9u8");'>
+                                        </div>
+                                        <div class="size-10 rounded border border-[#393528] bg-cover"
+                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBXNG6o2TZ7A0TLQvAjd1tQ2CBr2jZiR1MBceXtnPHdW_MEJosIUHIk2ih6fCXTSYZq89oGJD6s37fsOzq9TCrHQPmKvmKNxC96C7yKftwaVG_Vz9arvA5-Z-Ctzxu7_97Cb2wisvDQ0aBz2j2fz638-tt1KZvsMVsIWcLms_SDB_jKbuaYALLjSGm3RfKSOsE8Q1WHREaRwsiDHgZhEaImNBf_IDe_ZVtiCRSZ65vFzH3F5ZxxiZc3wniqW3uBSitFuPpNHpWyBc");'>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bidding Controls -->
+                <div class="w-full max-w-2xl mt-8 flex flex-col gap-4">
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 bg-[#2a261a] hover:bg-[#393528] border border-[#393528] text-white font-bold h-12 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1">
+                            <span class="material-symbols-outlined text-sm">add</span> 10 P
+                        </button>
+                        <button
+                            class="flex-1 bg-[#2a261a] hover:bg-[#393528] border border-[#393528] text-white font-bold h-12 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1">
+                            <span class="material-symbols-outlined text-sm">add</span> 50 P
+                        </button>
+                        <button
+                            class="flex-1 bg-[#2a261a] hover:bg-[#393528] border border-[#393528] text-white font-bold h-12 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1">
+                            <span class="material-symbols-outlined text-sm">add</span> 100 P
+                        </button>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <input type="number"
+                            class="w-1/3 bg-[#1a1812] border-2 border-primary/30 focus:border-primary rounded-xl px-4 py-3 text-center text-2xl font-black text-white outline-none"
+                            value="160">
+                        <a th:href="@{/auction_result}"
+                            class="flex-1 bg-primary text-[#0f0e0b] rounded-xl font-black text-2xl flex items-center justify-center gap-3 bid-button-shadow transition-all uppercase tracking-tight">
+                            Place Bid <span class="material-symbols-outlined font-black">gavel</span>
+                        </a>
+                    </div>
+
+                    <div class="text-center">
+                        <button
+                            class="text-[#bab29c] text-xs font-bold hover:text-white underline underline-offset-4 decoration-[#bab29c]/50">Pass
+                            This Round</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Panel: Upcoming Players -->
+        <aside class="w-[300px] bg-[#13110d] border-l border-[#393528] flex flex-col z-10">
+            <div class="p-4 border-b border-[#393528]">
+                <h2 class="text-[#bab29c] text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">playlist_play</span> Next Up
+                </h2>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-2">
+                <div class="space-y-1">
+                    <!-- Next Player Item -->
+                    <div
+                        class="p-2 flex gap-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer opacity-50 hover:opacity-100">
+                        <div class="size-10 rounded bg-cover bg-center border border-[#393528]"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSZUt9pvzQrAmD79p5zAWjPI9Px5s3Ts30y1gnM8LoUIcYpCAjQ1bIyD6IvKouBDH7R4OfRKWwGxHnahEIJKJ_SzCLBFo5WeaRDmDfddGkmIRyYaHGW3hSAuZBtedRIln0kCfNl7OODsihM7t19tDGw18OrGZGTxYMro1ysiQ5fpvQREfQNyKXjYbsD91s8YVDJzeJpC9425EH0lKDBlIeiG3fiFh2nbiX5wl-FiKYHqceXRR5A7fokx4zxnQ26FbTXU_mUhuMiWA");'>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-white text-sm font-bold">Emerald Support</span>
+                            <span class="text-[#bab29c] text-[10px] uppercase font-medium">Support • Emerald II</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-2 flex gap-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer opacity-50 hover:opacity-100">
+                        <div class="size-10 rounded bg-cover bg-center border border-[#393528]"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVZQLdfegQwfZ-IkGQu9ekFWt0V8sGqiUczmciO-QyuUhqhvlBAbnYm-PjJ5fPZFl6YPb6rBMbPfwcrn7xBr8Xp8yATCqKbxpZUaApRJO5BD5LRkrh5iSXJyUFeHbj2ioMZE3IBgAIkkTI2maODPAExQagF1KCZk6DuSAc6BT9KK1XUA7F1oEvb9JKjB7XDJmvaLAoATKzSa8S4aR4jq5cWslOy72QhedONZqgChfmTVnK1sJj_zbwe2bXkolQNwQGqGGIWkAZ6UU");'>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-white text-sm font-bold">Vayne Main KR</span>
+                            <span class="text-[#bab29c] text-[10px] uppercase font-medium">ADC • Diamond IV</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-2 flex gap-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer opacity-50 hover:opacity-100">
+                        <div class="size-10 rounded bg-cover bg-center border border-[#393528]"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1nx6CbOZnyOg1jrVKl8Zf3nvz936JeFtZLYWB894nUGHbQg1dJjygGIs3RieEzF3hpmKt_yuB7pXO-RxbjSfIR5Df-8l2l24Rn7zXyU4QUGyxudRgti2baffXa53TjYhMXqlIR36tcmnWFq9nCniv3I9CN8A3_OaCvKVXCNs6jNkrZyakRG4FNLDJd-lGW7gQgEJPeH01SWLx-TlFXbu3kZ9C3paB7D1yvGeySLl7BO9ofeVO9CaX8kr4idS85oEIUygTWY2ZYQM");'>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-white text-sm font-bold">Top King</span>
+                            <span class="text-[#bab29c] text-[10px] uppercase font-medium">Top • Platinum I</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+</body>
+
+</html>

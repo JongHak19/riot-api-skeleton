@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lobby - League Auction Draft</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181611",
+                        "panel-dark": "#221e10",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+        .tier-challenger { box-shadow: 0 0 15px rgba(244, 192, 37, 0.4); border: 1px solid rgba(244, 192, 37, 0.6); }
+        .tier-gm { box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); border: 1px solid rgba(239, 68, 68, 0.6); }
+        .tier-master { box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); border: 1px solid rgba(168, 85, 247, 0.6); }
+        .tier-diamond { border-left: 4px solid #3b82f6; }
+        .tier-emerald { border-left: 4px solid #10b981; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #393528; border-radius: 10px; }
+        .badge-platinum { background-color: #4e9996; color: white; }
+        .badge-gold { background-color: #d4af37; color: white; }
+        .badge-emerald { background-color: #10b981; color: white; }
+        .badge-silver { background-color: #a09e9e; color: white; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+
+    <header
+        class="sticky top-0 z-50 w-full border-b border-solid border-[#393528] bg-background-dark/80 backdrop-blur-md px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+            <a th:href="@{/}" class="flex items-center gap-4 text-primary hover:opacity-80 transition-opacity">
+                <div class="size-6">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h1 class="text-white text-xl font-black leading-tight tracking-tight uppercase">League Auction Draft
+                </h1>
+            </a>
+            <div class="flex items-center gap-8">
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-[#bab29c] hover:text-primary text-sm font-medium transition-colors" href="#">대회
+                        정보</a>
+                    <a class="text-[#bab29c] hover:text-primary text-sm font-medium transition-colors" href="#">규정</a>
+                    <a class="text-[#bab29c] hover:text-primary text-sm font-medium transition-colors" href="#">기록실</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <div class="bg-[#2a261a] border border-[#393528] px-4 py-1.5 rounded-lg flex items-center gap-2">
+                        <span class="text-[10px] text-primary font-bold uppercase tracking-wider">Room Code</span>
+                        <span class="text-white text-sm font-mono font-bold">XA7-29B</span>
+                        <span
+                            class="material-symbols-outlined text-xs cursor-pointer hover:text-primary">content_copy</span>
+                    </div>
+                    <div
+                        class="size-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-xl">person</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 flex max-w-[1440px] mx-auto w-full overflow-hidden">
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+            <div class="mb-8">
+                <p class="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-1">Live Tournament Lobby</p>
+                <h2 class="text-white text-4xl font-black leading-tight tracking-tight">[2024 KR] 인비테이셔널 토너먼트</h2>
+                <div class="flex items-center gap-4 mt-2">
+                    <span class="text-[#bab29c] text-sm flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">groups</span> 총 참가 인원: 40명
+                    </span>
+                    <span class="text-[#bab29c] text-sm flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">stadium</span> 현재 단계: 대기 중
+                    </span>
+                </div>
+            </div>
+            <section class="mb-8">
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <h3 class="text-white text-xl font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">military_tech</span>
+                        팀장 목록 (Captains)
+                    </h3>
+                    <span class="text-[#bab29c] text-xs font-medium uppercase">4 / 8 Slots filled</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div
+                        class="bg-panel-dark tier-challenger rounded-xl p-5 flex flex-col items-center relative overflow-hidden group">
+                        <div
+                            class="absolute top-3 left-3 bg-primary text-black text-[10px] font-black px-2 py-0.5 rounded uppercase">
+                            CHALLENGER</div>
+                        <div class="size-24 rounded-full border-4 border-primary/30 p-1 mb-4">
+                            <div class="w-full h-full rounded-full bg-cover bg-center"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9VTqG__H7PjselXqcCcHSnCMLWWaDwC3WjQEZZuStHuZt-PGN2MSnvBwJwjEp51ArtyrV_IBUHcoU3olIAj-ZUdoAHv_X4vrwrqSPYR7wZds0CR21RFcyv2VRw3jkb0I2QU24nC2e0hrkGcwhzcKpeLP5NRcd-AZzF7I1wcng1-y3y4IfXszbglFlxALI_6GpwMJ98bUZKClqpz12aWurUHLDlPVQFUInYy_Y2KqXq5H2fzn7E4fjcv41qY_Yipkl2W9ucZ2vmKw");'>
+                            </div>
+                        </div>
+                        <div class="text-center mb-4">
+                            <p class="text-white text-lg font-bold">Hide on bush</p>
+                            <p class="text-primary/80 text-xs font-bold uppercase tracking-widest">Team Captain #1</p>
+                        </div>
+                        <div class="flex gap-2 mb-4">
+                            <span class="material-symbols-outlined text-primary text-base">lan</span>
+                            <span class="text-[#bab29c] text-xs font-medium uppercase">Main: Mid</span>
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <div class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden"
+                                title="Azir">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTiUrX09J8NVNJTmwzAbXqrem7RLrvOLD3myEze7A_it8G2B5whYJajOXFqj9szBlLTclKezMC34CH4P8TQQGRgZS-PpvcvmKhQjx2epjSwzOmbFIuQtdiD0__fd-D3EU2lpv7XisWi48PwYHWp9NFhqMiAOzbFnRyP6FPuTLMFw_Wr2abxepnBycdoAWcxU9OsqbMsvaQvwS7H4TMLgy-62fFDQccYU4KFxGaSBcPNTJB2okYSmXpKRUShKyTgO43j44XqQXVq38");'>
+                                </div>
+                            </div>
+                            <div class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden"
+                                title="Orianna">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCA0Hsf4pTiiK5JZMx99dVivQn81TDM-OZGaX8khX0RHhDViDOsz3DJYUuIF8XgeE1rUxV6KifMfD_8i5wxDCXDGrzt0Lnr6ne-fNRkPCJntAIWu6HbF7eEtH-oA5YP6RG2YWLCoxWmQGk_xnub2q6ipTQPVrZId6298oV_zjtFmdxTigBU6MtU8cANhVF5L4NfCsGybPLo-JPW7eg3f0n5OLAE7psncaeRuyl9YO94C_Iy-H0cisHDICmdIOU5bmrQ0vQRwlSlHFA");'>
+                                </div>
+                            </div>
+                            <div class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden"
+                                title="Sylas">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBRCqWMGUvuucC-X0VRFEHdr7d5BzzxFeVqHg_MBGmwuB5ZYKqzMNLpWl1L_nmY3CbPLuGGaOYODuqwk-SdhWKDAMQU0IsTyqRTtE2-Yw5twlg1xLv3SUxXCQuNre-wBY5neoiCIQ0LWsO5o6a81xq0aG13QRdeZmjC7VtZKVTj0yIXR4DvbJvyKzH9Ir-oSIv-cI7oVNBdO-9B_2vgWy0sefCbQnwQFCXReGlHyQQqObPOaJm2_bA4csTRooARYsjZ_zGbADf9v7M");'>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-panel-dark tier-gm rounded-xl p-5 flex flex-col items-center relative overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">
+                            GRANDMASTER</div>
+                        <div class="size-24 rounded-full border-4 border-red-500/30 p-1 mb-4">
+                            <div class="w-full h-full rounded-full bg-cover bg-center"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0cu_YY1Atw5eNWjhnohnz325B9NNIeZTiYNfmiF8PlfT9zVKrr46kjBLvD5_5yyMmBvKsTd3QFuau1ajWROQG_17ekJFkimdIPs4D3FbFUsjiTdACAaPR0E9cu5T-ezFirfbps8btJ87vqIOhEyy9zdJURdoMVZ6JdA1p6CiMr_WAtHuk9IS6bS3wMuNQ4OgLp2Rv2-X2OrV-2ng8cG7J9b-aFUeBsf2vBQyvB8sPPKMeeMM6BeDvNZbFaQtiVwu49SF7aJ3WgsM");'>
+                            </div>
+                        </div>
+                        <div class="text-center mb-4">
+                            <p class="text-white text-lg font-bold">Canyon Fan</p>
+                            <p class="text-red-400 text-xs font-bold uppercase tracking-widest">Team Captain #2</p>
+                        </div>
+                        <div class="flex gap-2 mb-4">
+                            <span class="material-symbols-outlined text-red-400 text-base">forest</span>
+                            <span class="text-[#bab29c] text-xs font-medium uppercase">Main: Jgl</span>
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVoCC1EL2wtSviQ1VOBKTMoKSIZ5_jxioL3yrMMjGujoNzBZVdwD72m1OGGuUQmjffLQLbUFaQkX6my1IJjOlHyDAmspXZ1q-r0xVOULwrzcLvJk1nC7ysA3oRujxZW7mWmlRZtKqwv_fsv0uuHXGaqFimRuelhtTU9a6PXsP04ktifcuoTpTphSLosZ4BzcUTewk-uJRKlK_Pgb6WHmwd2Lf5TBhw80D0gVDUDtsoXpscJqvF5RQhed1qgne_wqPQ_rEId7mJBL0");'>
+                                </div>
+                            </div>
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCokGXtIeNKDRHVZXdh4r0i292CcTGr_j09M44hqDnN_TnsJOimU6URz9Ex2yT_ODG4GVRJTRf9rg2p27FY6DlJOJPD8NbX4wPAswJYHxa9s87KM80_QDCBIGS90EAmt5s_vXkZstcbwPpeME1FtPxU_lFUQkYHwBpaHgskcyFLoUoWaMojtmdozoN20b53xUekRKGlVaMEr1OYRF_tjpUDsySWCPXj7i5_tq56Rwyn1C5BMlA3I21MRsfQhuaqc-q2Rtho1HjQOKI");'>
+                                </div>
+                            </div>
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2MD0w9S1d9OkBrH8cb6ie40dTvcDEX7OqPemNqq3TbjfBa5iR6jDFcBKXGlzVJ3ykZb4LwvB2QPhpSCxm5YYYvIuNKN7bzMnkyaZXOVFbCwC8X1K_aJGVJ7bkOc-tF7UF6kvXeeCljNmOzXdmv1TJJnltBlUbPVFDKJ3qAGGGoUHsEjV0CZsIMctZQhrsI9J3YMjRqp4NOVtWc8R8_mWcWtqn90OXT9iEFoHA158XOzcmP6M8zJD4Day4ITz1nFCPMttjwYIPQkk");'>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-panel-dark tier-master rounded-xl p-5 flex flex-col items-center relative overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 bg-purple-500 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">
+                            MASTER</div>
+                        <div class="size-24 rounded-full border-4 border-purple-500/30 p-1 mb-4">
+                            <div class="w-full h-full rounded-full bg-cover bg-center"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEY4wgUqHhQjYvDyXmTQ_0pr8amKOv2Ia7oZ34gJD3-oLS2foWfneNu1KWrmxQXqg5VGiZCXJkaM_sLlIYz_lkSS65XJ8TauZQdets_O717S2Ep6l4XHM_N0vaP_mbfvz1r3RzLXLf-BEBoyoASiQ66f6cElVZnGil0w2eNgfImeLBIlq0otN7JQ2ZZ6Mh8XuclcHMs_TtewJS7VeNjiE2KP-mKcS5kr5-IVf0a2T8EfjqIgEMB4yGtmdbHaZ_FX4BPugdZ1mtcgw");'>
+                            </div>
+                        </div>
+                        <div class="text-center mb-4">
+                            <p class="text-white text-lg font-bold">Ruler of Bot</p>
+                            <p class="text-purple-400 text-[10px] font-bold uppercase tracking-widest">Team Captain #3
+                            </p>
+                        </div>
+                        <div class="flex gap-2 mb-4">
+                            <span class="material-symbols-outlined text-purple-400 text-base">target</span>
+                            <span class="text-[#bab29c] text-xs font-medium uppercase">Main: Bot</span>
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBH9__20yjYtk2SsWK3fn6WfrKzGYIT6h6en2D-VMZ_rS-Z9cfT6aZdg8HvHhoPPGuBysMRBLjzhUWGKqqWzT0fVIavirGIb5Fwh5KAnA6L_YWGRAkjvfkmt62YaeX8KB4I8YgpGurGggpFuYiCc1CUHNQV-uujnTBbYNpP8wX855DNfdyqSHRLVeGcaGxFZ4IPX38x_WkYAtyjW5S96DaLpdvv2ZhVSBt8FSV4e2piQPuZj-JEU4doyrgpoNdAOm42yi2EGma0jok");'>
+                                </div>
+                            </div>
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYUCNMk-LiAKgsFA74xTrqkqyeX1ML4D6inbJSvjnLL4r2tiJxr3XQMkQ1YbOztYs2lRsOA9maNlO0POybci720oijhVscl2n8Xxnr9Zpahnp1eRNv0oVnxslNvRfvsGkmDGat-UHli9jyBPXjxTYnMjNwTN7K8jE7LFvnv8-1XK8OZ6iYjT4URrr9kncCVv4RUPxQFqhK9dA5hRfooO6inm9RQQTPxHrW48lJSEBiBLuerpXUCKD18TsbojwLy4nFlF6J8gHB_OQ");'>
+                                </div>
+                            </div>
+                            <div
+                                class="size-8 rounded bg-[#2a261a] border border-[#393528] flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyHrZ2J-gbRO4gVs9zlo8eNLJ9J3d6bwNhvlTMSTe4qn825kkOJv5MOx0_kJ6xsG8OxiKOOqLln4HwaRiuYV4f6uGxuLJ50OmKy7Bkm79ZJsaM3HDqfq9y1q7hDu7wwUxVNJ_IL4IHSmkhUie3ABKb66ALBoPnNerTMfKK1nl8i_4N7E7xpzZS7UyTOH6kwX6pzM7hZjUvqqko2uQEdRkckOLCSOYoHf34Y1YUzYZuF-aUsfWNvZUBq4douEPxd2aofC1iL96qQPQ");'>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="border-2 border-dashed border-[#393528] rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer hover:border-primary/50 hover:bg-primary/5 transition-all group">
+                        <div
+                            class="size-16 rounded-full border-2 border-dashed border-[#393528] flex items-center justify-center mb-4 group-hover:border-primary/50">
+                            <span
+                                class="material-symbols-outlined text-3xl text-[#393528] group-hover:text-primary">add</span>
+                        </div>
+                        <p class="text-[#393528] group-hover:text-primary font-bold">팀장 임명 대기 중</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <div
+                    class="bg-panel-dark border border-[#393528] rounded-xl p-4 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+                    <div class="flex items-center gap-6 px-4 lg:border-r border-[#393528]/50 w-full lg:w-auto">
+                        <div class="min-w-fit">
+                            <p class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider mb-1">전체 참가자</p>
+                            <p class="text-white text-2xl font-black">24명</p>
+                        </div>
+                        <div class="flex flex-col items-start min-w-fit">
+                            <p class="text-[#bab29c] text-[10px] font-bold uppercase tracking-wider mb-1">평균 티어</p>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="badge-platinum px-2.5 py-1 rounded text-[11px] font-black uppercase shadow-sm">Platinum
+                                    III</span>
+                                <span class="text-white text-base font-bold">플래티넘 3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 grid grid-cols-5 gap-0 w-full">
+                        <div class="flex flex-col items-center border-r border-[#393528]/30 last:border-0 px-2 group">
+                            <span class="material-symbols-outlined text-primary mb-1 text-2xl">stat_1</span>
+                            <span
+                                class="text-[#bab29c] text-[10px] font-bold mb-1 group-hover:text-primary transition-colors">TOP</span>
+                            <div class="text-white text-sm font-bold">5명</div>
+                            <div
+                                class="text-[#bab29c] text-[10px] mt-0.5 bg-[#181611] px-1.5 py-0.5 rounded border border-[#393528]/30">
+                                평균: 골드 1</div>
+                        </div>
+                        <div class="flex flex-col items-center border-r border-[#393528]/30 last:border-0 px-2 group">
+                            <span class="material-symbols-outlined text-primary mb-1 text-2xl">forest</span>
+                            <span
+                                class="text-[#bab29c] text-[10px] font-bold mb-1 group-hover:text-primary transition-colors">JNG</span>
+                            <div class="text-white text-sm font-bold">4명</div>
+                            <div
+                                class="text-[#bab29c] text-[10px] mt-0.5 bg-[#181611] px-1.5 py-0.5 rounded border border-[#393528]/30">
+                                평균: 플래 4</div>
+                        </div>
+                        <div class="flex flex-col items-center border-r border-[#393528]/30 last:border-0 px-2 group">
+                            <span class="material-symbols-outlined text-primary mb-1 text-2xl">lan</span>
+                            <span
+                                class="text-[#bab29c] text-[10px] font-bold mb-1 group-hover:text-primary transition-colors">MID</span>
+                            <div class="text-white text-sm font-bold">6명</div>
+                            <div
+                                class="text-[#bab29c] text-[10px] mt-0.5 bg-[#181611] px-1.5 py-0.5 rounded border border-[#393528]/30">
+                                평균: 에메 3</div>
+                        </div>
+                        <div class="flex flex-col items-center border-r border-[#393528]/30 last:border-0 px-2 group">
+                            <span class="material-symbols-outlined text-primary mb-1 text-2xl">target</span>
+                            <span
+                                class="text-[#bab29c] text-[10px] font-bold mb-1 group-hover:text-primary transition-colors">ADC</span>
+                            <div class="text-white text-sm font-bold">4명</div>
+                            <div
+                                class="text-[#bab29c] text-[10px] mt-0.5 bg-[#181611] px-1.5 py-0.5 rounded border border-[#393528]/30">
+                                평균: 골드 2</div>
+                        </div>
+                        <div class="flex flex-col items-center border-r border-[#393528]/30 last:border-0 px-2 group">
+                            <span class="material-symbols-outlined text-primary mb-1 text-2xl">flare</span>
+                            <span
+                                class="text-[#bab29c] text-[10px] font-bold mb-1 group-hover:text-primary transition-colors">SUP</span>
+                            <div class="text-white text-sm font-bold">5명</div>
+                            <div
+                                class="text-[#bab29c] text-[10px] mt-0.5 bg-[#181611] px-1.5 py-0.5 rounded border border-[#393528]/30">
+                                평균: 실버 1</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <h3 class="text-white text-xl font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">format_list_bulleted</span>
+                        참가자 대기열 (Draft Pool)
+                    </h3>
+                    <div class="flex gap-2">
+                        <div
+                            class="bg-[#2a261a] border border-[#393528] px-3 py-1 rounded text-xs text-[#bab29c] flex items-center gap-1 cursor-pointer hover:border-primary/50 transition-colors">
+                            Filter <span class="material-symbols-outlined text-xs">keyboard_arrow_down</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-panel-dark rounded-xl border border-[#393528] overflow-hidden">
+                    <div
+                        class="grid grid-cols-12 px-6 py-3 border-b border-[#393528] text-[10px] font-black text-[#bab29c] uppercase tracking-widest">
+                        <div class="col-span-4">Player Info</div>
+                        <div class="col-span-3">Positions</div>
+                        <div class="col-span-3 text-center">Most Played</div>
+                        <div class="col-span-2 text-right">Action</div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-12 px-6 py-4 items-center hover:bg-white/5 transition-colors border-b border-[#393528] tier-diamond">
+                        <div class="col-span-4 flex items-center gap-4">
+                            <div class="size-10 rounded-lg bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1nx6CbOZnyOg1jrVKl8Zf3nvz936JeFtZLYWB894nUGHbQg1dJjygGIs3RieEzF3hpmKt_yuB7pXO-RxbjSfIR5Df-8l2l24Rn7zXyU4QUGyxudRgti2baffXa53TjYhMXqlIR36tcmnWFq9nCniv3I9CN8A3_OaCvKVXCNs6jNkrZyakRG4FNLDJd-lGW7gQgEJPeH01SWLx-TlFXbu3kZ9C3paB7D1yvGeySLl7BO9ofeVO9CaX8kr4idS85oEIUygTWY2ZYQM");'>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold leading-none">Diamond Player 01</p>
+                                <p class="text-blue-400 text-[10px] font-bold mt-1 uppercase">Diamond I • 75 LP</p>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex gap-4">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Main</span>
+                                <span class="text-white text-sm">Top</span>
+                            </div>
+                            <div class="flex flex-col opacity-60">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Sub</span>
+                                <span class="text-white text-sm">Jgl</span>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex justify-center gap-1.5">
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyxWz2iYAwoY1TONczJN_w6yI_nCFtk8zT06bJvFDKuSfqHJexy4jRbsQUGqy7G5VJBgB_Tcff8OWoUS0-WIAlvalwTqUEgdWvpSeUlEmZ7ef_mj_MVNRmKB6fW-iix2ML9t1Hq5qmgL1SG6FPDMfHU7svsiOG9CTrbPDSSs0mOGdKEqlHS2M4LvDSJ-QtM3G_qQHy9wKlCbf9jLAhrRuAd77ux3CYav_fTDeBAwWHcEV-3MCj_rEDLUEryNhIVdKYCkFunvcIP_4");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpbK56uoghCGiyrZ5TPFrY-OfI62l-tuBMeFEIf_OHraiTUylxbvV6fMucnRGi7Vf4prdACBkx61s3AkjsuurEOnCjYU1J5WyOm-J89TFqElNfxoSa-JPvfSjbFGqD6NhE5nrk3B0CKEm_Pq2KkpcTbtCSawPmhIRYoUV3CPQE3NnNLkIK3m4HWF_FKabo3FtXvgdAKdpzkKJpUINHXYpwI3JPwPUCHZGZyeDl_3P8CcSNMOr81YL8H5mlpPEJ-JdhSaTrf2MI9u8");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBXNG6o2TZ7A0TLQvAjd1tQ2CBr2jZiR1MBceXtnPHdW_MEJosIUHIk2ih6fCXTSYZq89oGJD6s37fsOzq9TCrHQPmKvmKNxC96C7yKftwaVG_Vz9arvA5-Z-Ctzxu7_97Cb2wisvDQ0aBz2j2fz638-tt1KZvsMVsIWcLms_SDB_jKbuaYALLjSGm3RfKSOsE8Q1WHREaRwsiDHgZhEaImNBf_IDe_ZVtiCRSZ65vFzH3F5ZxxiZc3wniqW3uBSitFuPpNHpWyBc");'>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <button
+                                class="px-3 py-1.5 border border-primary/40 text-primary text-[10px] font-bold rounded uppercase hover:bg-primary hover:text-black transition-all">팀장
+                                임명</button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-12 px-6 py-4 items-center hover:bg-white/5 transition-colors border-b border-[#393528] tier-emerald">
+                        <div class="col-span-4 flex items-center gap-4">
+                            <div class="size-10 rounded-lg bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSZUt9pvzQrAmD79p5zAWjPI9Px5s3Ts30y1gnM8LoUIcYpCAjQ1bIyD6IvKouBDH7R4OfRKWwGxHnahEIJKJ_SzCLBFo5WeaRDmDfddGkmIRyYaHGW3hSAuZBtedRIln0kCfNl7OODsihM7t19tDGw18OrGZGTxYMro1ysiQ5fpvQREfQNyKXjYbsD91s8YVDJzeJpC9425EH0lKDBlIeiG3fiFh2nbiX5wl-FiKYHqceXRR5A7fokx4zxnQ26FbTXU_mUhuMiWA");'>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold leading-none">Emerald Support</p>
+                                <p class="text-emerald-400 text-[10px] font-bold mt-1 uppercase">Emerald II • 42 LP</p>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex gap-4">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Main</span>
+                                <span class="text-white text-sm">Sup</span>
+                            </div>
+                            <div class="flex flex-col opacity-60">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Sub</span>
+                                <span class="text-white text-sm">Mid</span>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex justify-center gap-1.5">
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-jirLgBb3s-L1GlhEj_uAdEwWfMkYPyJ_55AfKNzWwVdjCdaRmbTJ1Jfa0fjDELCzxqQzQm0pduzCl9N9Xo8uJQyn2P52Woi8101ko7WVghTP0NU4WkmYrP3dpjW_AqaAPYPFYJADeWl6nScCMOnKkOvUmsjryq3YusGVpKrwMG3hyiejOji5D5SFghSenHkzGK6XrNJARcE8m7OJ2Iad0zkQP1oO2CS6kKqDSBb9fNnug2DG1Ao_Q9MFFlt_qjsN8geGm7x6I0");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-8TvRebdsIQAIA0npmw6vEuwBdCpYCQooMdMuclHU2Ba47ffw16aasfk3Ng4gNFZab0k3137L7_DFatT1OI3IT_R4smHIwFmr3YLv8EY85KEOpTRWg5g4n-zqcQkyKuofBj7Rn3Q4N6LtxiYCH6KHM28RCfehLuAvryHl4V8ba9rrj0jcOFxewjqfKe7wEQe3j0Xv9GpWBswSKPFQNuCQDqPtjpoQJhb5pJFk2-e3_MjvBYwG4Id68QagY88K-lJCP7fmkgAUr3I");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLcCkhn6tmnA1h-OIzRYsv7ER3i-KXkDPwDRHu8a7X9n5w5mqJTx4SfVQhFaH8A6-NoAza98iTmKWOuu2i2YlayLVN6RSpwTvEVZO4kK0GlZKYpyjpFLEq9H5RTdl8ZVWkhC0RmonFxSnzV_5kYl44Y_zu6Zfm8fDeK4bcEa5DzC4TQcuFfuyv92N7GBNEyeB153vx51D2XAZjtk8nx2ahjip1_Sz0rT_jX78AsH20lqhy4wghldYHX_mVgBeQ4ml9Lwm-3QEC3P4");'>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <button
+                                class="px-3 py-1.5 border border-primary/40 text-primary text-[10px] font-bold rounded uppercase hover:bg-primary hover:text-black transition-all">팀장
+                                임명</button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-12 px-6 py-4 items-center hover:bg-white/5 transition-colors border-b border-[#393528] tier-diamond">
+                        <div class="col-span-4 flex items-center gap-4">
+                            <div class="size-10 rounded-lg bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVZQLdfegQwfZ-IkGQu9ekFWt0V8sGqiUczmciO-QyuUhqhvlBAbnYm-PjJ5fPZFl6YPb6rBMbPfwcrn7xBr8Xp8yATCqKbxpZUaApRJO5BD5LRkrh5iSXJyUFeHbj2ioMZE3IBgAIkkTI2maODPAExQagF1KCZk6DuSAc6BT9KK1XUA7F1oEvb9JKjB7XDJmvaLAoATKzSa8S4aR4jq5cWslOy72QhedONZqgChfmTVnK1sJj_zbwe2bXkolQNwQGqGGIWkAZ6UU");'>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold leading-none">Vayne Main KR</p>
+                                <p class="text-blue-400 text-[10px] font-bold mt-1 uppercase">Diamond IV • 0 LP</p>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex gap-4">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Main</span>
+                                <span class="text-white text-sm">Bot</span>
+                            </div>
+                            <div class="flex flex-col opacity-60">
+                                <span class="text-[10px] text-[#bab29c] uppercase font-bold">Sub</span>
+                                <span class="text-white text-sm">Top</span>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex justify-center gap-1.5">
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANpT1bqI4BoyoMfUGVD7jQ5t5850Jgp2yj6egu5hsZMjvOuO6RW-M-xbaZAkvZL-4Eg_LZ2OtCQ2YkGDlQTcWUVSVpBkv-VzEuV8CiCsu1sAAgoKern4VymrW22ZkA4TZEqPGYTqRfzUzO6xYZwcIIp__cabFWjBp6DMptiZh-5pthgVfFearQbVqYaz1KWP3bduTNNqVH8GLog38LDMPiohIhGALEdrmKUcxvOwV-5RaupNZkMRhZWOmPk03G5DpGQ_pw_hr3dGw");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUqotNR-fS3rRoHO3MwtywNpi3nbUb2HVAX3jjY2kHLKRAVKMMeO2oyoP9ymgma0cn4i9QyurHnHjYOiyoze78ct1tB35l4X-9JYtVeVvvkhYYwqNFOyCfOqL4sr_UyaJ7onTeZ2yndQB6ilvs4_UqsJ3fMZLuuIbQf9JcuJSVBmrOTSJmpYP5jbnKhwuyzsPAydcczZIIAaHN_VHyraFnAE55iF4ibyIFkgY09v6azql_vq37wrtRIiql_8VYn3FtLDS08AeK3vE");'>
+                            </div>
+                            <div class="size-8 rounded bg-background-dark border border-[#393528] bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD33TsYYBcChIy8OI9w41HuwYhmmbW2zvOPusu4ejVOdLFJCko7viMJpRhP2YI--QDc6OukHS06od36zCt_zZTpuE-WHrjxn6glffT_tpnhON7wSGe26KQspIbBSyZMbIDj3b4KTw-1LSMcIX_6vElwpTkslwmfjuJg_fjCzAzcS_wSJ4I-OhXbItzKQIpTgf3YkCqAE9fTnUa0fZUhlNYcXwlHEEisqDePY3tXz2bhdbzs7pcRmB62BLBr3x2tj5XPNJSaw4BB7YQ");'>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <button
+                                class="px-3 py-1.5 border border-primary/40 text-primary text-[10px] font-bold rounded uppercase hover:bg-primary hover:text-black transition-all">팀장
+                                임명</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Chat Sidebar -->
+        <aside class="w-[360px] border-l border-[#393528] bg-panel-dark flex flex-col">
+            <div class="p-4 border-b border-[#393528] flex items-center justify-between">
+                <h4 class="text-white font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">forum</span>
+                    실시간 채팅
+                </h4>
+                <div class="size-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+                <div class="flex justify-center">
+                    <p
+                        class="text-[10px] text-[#bab29c] bg-[#181611] px-3 py-1 rounded-full uppercase tracking-tighter">
+                        Player 'Vayne Main KR' 님이 입장했습니다.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-1 max-w-[80%]">
+                    <span class="text-[10px] text-[#bab29c] font-bold ml-1">Hide on bush</span>
+                    <div class="bg-[#2a261a] border border-[#393528] p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl">
+                        <p class="text-white text-sm leading-relaxed">이번 드래프트 팀장님들 다들 티어가 높네요. 재미있을 것 같습니다.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 max-w-[80%] ml-auto">
+                    <span class="text-[10px] text-primary font-bold mr-1">나</span>
+                    <div class="bg-primary/10 border border-primary/30 p-3 rounded-tl-xl rounded-bl-xl rounded-br-xl">
+                        <p class="text-white text-sm leading-relaxed">준비되시면 바로 경매 시작하겠습니다!</p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <p
+                        class="text-[10px] text-[#bab29c] bg-[#181611] px-3 py-1 rounded-full uppercase tracking-tighter">
+                        방장님이 대회 규칙을 변경하였습니다.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-1 max-w-[80%]">
+                    <span class="text-[10px] text-[#bab29c] font-bold ml-1">Canyon Fan</span>
+                    <div class="bg-[#2a261a] border border-[#393528] p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl">
+                        <p class="text-white text-sm leading-relaxed">ㄱㄱㄱ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-[#181611] border-t border-[#393528]">
+                <div class="relative flex items-center">
+                    <input
+                        class="w-full bg-[#2a261a] border border-[#393528] rounded-lg pl-4 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors"
+                        placeholder="메시지를 입력하세요..." type="text" />
+                    <button class="absolute right-3 text-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-lg">send</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <a th:href="@{/auction}"
+        class="fixed bottom-8 right-[380px] bg-primary hover:bg-[#e0b020] text-black font-black px-8 py-4 rounded-xl shadow-[0_10px_30px_rgba(244,192,37,0.3)] flex items-center gap-3 transition-transform active:scale-95 group z-50">
+        <span class="material-symbols-outlined font-black">gavel</span>
+        <span class="text-lg uppercase">경매 시작하기</span>
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+    </a>
+</body>
+
+</html>

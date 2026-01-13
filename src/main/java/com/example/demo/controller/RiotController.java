@@ -31,6 +31,21 @@ public class RiotController {
         return "index";
     }
 
+    @GetMapping("/lobby")
+    public String lobby() {
+        return "lobby";
+    }
+
+    @GetMapping("/auction")
+    public String auction() {
+        return "auction";
+    }
+
+    @GetMapping("/auction_result")
+    public String auctionResult() {
+        return "auction_result";
+    }
+
     // View: Search Result
     @GetMapping("/result")
     public Mono<String> searchResult(@RequestParam String gameName,
